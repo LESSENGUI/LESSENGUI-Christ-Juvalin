@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  FooterIdentityCopy,
+  FooterIdentityTagline,
+} from "@/components/footer-identity-copy";
 import { SiteLanguage } from "@/components/site-language";
 import { socialLinks, type SocialIconName } from "@/lib/social-links";
 
@@ -52,10 +56,7 @@ export function SiteFooter() {
             <span className="brand-mark">CJ</span>
             <span>Christ Juvalin <strong>LESSENGUI</strong></span>
           </Link>
-          <p>
-            Ingénierie, innovation et engagement au service des communautés.
-            Basé à Brazzaville, République du Congo.
-          </p>
+          <FooterIdentityCopy />
           <a className="footer-email" href="mailto:juvalinlessengui@gmail.com">
             juvalinlessengui@gmail.com <span aria-hidden="true">↗</span>
           </a>
@@ -113,7 +114,7 @@ export function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Christ Juvalin LESSENGUI</span>
-        <span>Ingénierie <i>·</i> Innovation <i>·</i> Leadership</span>
+        <FooterIdentityTagline />
         <a href="#top">Retour en haut <span aria-hidden="true">↑</span></a>
       </div>
     </footer>

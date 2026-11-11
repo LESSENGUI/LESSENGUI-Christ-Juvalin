@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AnimatedSection } from "@/components/animated-section";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
 import { HomeAboutMotion } from "@/components/home-about-motion";
@@ -170,7 +171,7 @@ export default function Home() {
             { value: "Brazzaville", label: "Congo · Afrique" },
           ]}
         />
-        <section className="section home-about" id="about" aria-labelledby="home-about-title">
+        <AnimatedSection className="section home-about" id="about" aria-labelledby="home-about-title">
           <div className="container">
             <header className="home-about__header">
               <div>
@@ -259,7 +260,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </AnimatedSection>
         <HomeAboutMotion />
 
         <section className="section journey-section home-journey-section" id="resume">

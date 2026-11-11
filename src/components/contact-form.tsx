@@ -2,7 +2,11 @@
 
 import { useRef, useState, type FormEvent } from "react";
 
-export function ContactForm() {
+export function ContactForm({
+  mode = "contact",
+}: {
+  mode?: "contact" | "project";
+} = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [statusType, setStatusType] = useState<
@@ -19,11 +23,28 @@ export function ContactForm() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const requestType = String(formData.get("requestType") || "");
+    const organization = String(formData.get("organization") || "").trim();
+    const budget = String(formData.get("budget") || "").trim();
+    const description = String(formData.get("description") || "");
     const payload = {
       name: String(formData.get("name") || ""),
       email: String(formData.get("email") || ""),
-      subject: String(formData.get("subject") || ""),
-      message: String(formData.get("message") || ""),
+      subject:
+        mode === "project"
+          ? `Demande de collaboration — ${requestType}`
+          : String(formData.get("subject") || ""),
+      message:
+        mode === "project"
+          ? [
+              organization ? `Organisation : ${organization}` : "",
+              `Type de demande : ${requestType}`,
+              budget ? `Budget indicatif : ${budget}` : "",
+              `Description du besoin :\n${description}`,
+            ]
+              .filter(Boolean)
+              .join("\n\n")
+          : String(formData.get("message") || ""),
       website: String(formData.get("website") || ""),
     };
 
@@ -97,7 +118,7 @@ export function ContactForm() {
       </div>
       <div className="form-row">
         <label>
-          Votre nom
+          {mode === "project" ? "Nom et prénom" : "Votre nom"}
           <input autoComplete="name" name="name" required />
         </label>
         <label>
@@ -105,14 +126,51 @@ export function ContactForm() {
           <input autoComplete="email" name="email" type="email" required />
         </label>
       </div>
-      <label>
-        Objet
-        <input name="subject" required />
-      </label>
-      <label>
-        Votre message
-        <textarea name="message" rows={5} required />
-      </label>
+      {mode === "project" ? (
+        <>
+          <label>
+            Organisation <span>(facultatif)</span>
+            <input autoComplete="organization" name="organization" />
+          </label>
+          <label>
+            Type de demande
+            <select name="requestType" required defaultValue="">
+              <option value="" disabled>
+                Sélectionner un domaine
+              </option>
+              <option>Maintenance industrielle et expertise technique</option>
+              <option>Solutions numériques</option>
+              <option>Gestion de projets et développement</option>
+              <option>Rédaction professionnelle et documentation</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+          <label>
+            Budget indicatif <span>(facultatif)</span>
+            <input
+              name="budget"
+              type="text"
+              autoComplete="off"
+              placeholder="Montant ou fourchette, si défini"
+            />
+          </label>
+          <label>
+            Description du besoin
+            <textarea name="description" rows={5} required />
+          </label>
+        </>
+      ) : (
+        <>
+          <label>
+            Objet
+            <input name="subject" required />
+          </label>
+          <label>
+            Votre message
+            <textarea name="message" rows={5} required />
+          </label>
+        </>
+      )}
       <button
         className="button button-primary"
         type="submit"
@@ -124,7 +182,10 @@ export function ContactForm() {
             Transmission en cours...
           </>
         ) : (
-          <>Envoyer le message <span aria-hidden="true">↗</span></>
+          <>
+            {mode === "project" ? "Envoyer la demande" : "Envoyer le message"}{" "}
+            <span aria-hidden="true">↗</span>
+          </>
         )}
       </button>
       <p

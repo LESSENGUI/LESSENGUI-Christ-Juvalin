@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { MotionSystem } from "@/components/motion-system";
+import { PageTransition } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCanonicalUrl, getPersonStructuredData, SITE_NAME, SITE_URL } from "@/lib/site-seo";
@@ -85,8 +87,11 @@ export default function RootLayout({
             __html: JSON.stringify(getPersonStructuredData()).replace(/</g, "\\u003c"),
           }}
         />
+        <MotionSystem />
         <SiteHeader />
-        {children}
+        <PageTransition>
+          {children}
+        </PageTransition>
         <SiteFooter />
       </body>
     </html>

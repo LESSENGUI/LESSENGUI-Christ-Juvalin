@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projectDetails, serviceDetails, storyDetails, trainings } from "@/lib/content";
+import { projectCaseStudies } from "@/lib/project-cases";
 import { SITE_URL } from "@/lib/site-seo";
 
 const mainRoutes = [
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     ...mainRoutes,
     ...projectDetails.map((project) => `/portfolio/${project.slug}`),
+    ...projectCaseStudies.map((project) => `/projets/${project.slug}`),
     ...serviceDetails.map((service) => `/services/${service.slug}`),
     ...storyDetails.map((story) => `/stories/${story.slug}`),
     ...trainings.map((training) => `/formations/${training.slug}`),

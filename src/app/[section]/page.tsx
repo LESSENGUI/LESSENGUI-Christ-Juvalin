@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { CinematicHero } from "@/components/cinematic-hero";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
-import { PortfolioFilter } from "@/components/portfolio-filter";
+import { ExperienceShowcase } from "@/components/experience-showcase";
 import { ProfileHighlights } from "@/components/profile-highlights";
+import { ProjectsPage as ProjectsPageContent } from "@/components/projects-page";
 import { createPageMetadata } from "@/lib/site-seo";
 import {
   associativeCommitments,
@@ -12,7 +13,6 @@ import {
   experiences,
   getTrainingCertificateUrl,
   otherAssociativeRoles,
-  resumeDocuments,
   services,
   serviceDetails,
   stories,
@@ -27,7 +27,7 @@ const sectionMetadata: Record<MenuPageSlug, string> = {
   experiences:
     "Expériences professionnelles de Christ Juvalin LESSENGUI en maintenance mécanique, enseignement et gestion documentaire.",
   projets:
-    "Projets numériques, certificats et ouvrages publiés de Christ Juvalin LESSENGUI, technicien supérieur et jeune leader congolais.",
+    "Réalisations documentées en maintenance industrielle, numérique et développement, publications et certifications de Christ Juvalin LESSENGUI.",
   services:
     "Services en maintenance industrielle, innovation technologique, gestion de projets, développement digital et formation STEM.",
   engagements:
@@ -86,19 +86,19 @@ const menuPages = {
     ],
   },
   projets: {
-    eyebrow: "Projets · Réalisations & ressources",
-    title: "Des idées qui deviennent",
-    highlight: "des réalisations.",
+    eyebrow: "Projets · Réalisations",
+    title: "Des projets concrets.",
+    highlight: "Des solutions utiles.",
     description:
-      "Découvrez une sélection de projets numériques, de certificats et de ressources autour de l’innovation, de la gestion et du développement.",
-    backgroundImage: "/assets/img/portfolio/app-1.jpg",
+      "Projets techniques, numériques et de développement : découvrez mes réalisations et publications.",
+    backgroundImage: "/assets/img/industrial-hero.jpg",
     portraitImage: "/img/christ1.jpg",
     portraitAlt: "Christ Juvalin LESSENGUI",
     facts: [
-      { value: "18", label: "Projets et ressources" },
-      { value: "4", label: "Domaines de réalisation" },
-      { value: "Numérique", label: "Solutions et innovation" },
-      { value: "Impact", label: "Développement durable" },
+      { value: "BRALICO", label: "Étude technique publiée" },
+      { value: "ONG-BK", label: "Site web en ligne" },
+      { value: "Ouvrages", label: "Publications et manuscrits" },
+      { value: "Congo", label: "Initiatives communautaires" },
     ],
   },
   services: {
@@ -388,40 +388,7 @@ function ExperiencesPage() {
 }
 
 function ProjectsPage() {
-  return (
-    <>
-      <section className="section portfolio-section" id="about">
-        <div className="container">
-          <SectionHeading eyebrow="Réalisations" title="Projets, certificats et ouvrages publiés">
-            Parcourez les réalisations par domaine, puis ouvrez chaque fiche ou ouvrage pour en découvrir les détails.
-          </SectionHeading>
-          <PortfolioFilter includePublishedWorks />
-        </div>
-      </section>
-      <section className="section experiences-section">
-        <div className="container">
-          <SectionHeading eyebrow="Curriculum vitæ" title="Télécharger les CV">
-            Retrouvez les versions française et Union africaine de mon curriculum vitæ.
-          </SectionHeading>
-          <div className="resume-document-grid">
-            {resumeDocuments.map((document) => (
-              <a
-                className="resume-document-card"
-                href={`/documents_pdf/${encodeURIComponent(document.filename)}`}
-                key={document.filename}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="document-symbol" aria-hidden="true">▤</span>
-                <span><strong>{document.title}</strong><small>{document.description}</small></span>
-                <b aria-hidden="true">↓</b>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <ProjectsPageContent />;
 }
 
 function ServicesPage() {
@@ -566,7 +533,7 @@ function MenuPageContent({ slug }: { slug: MenuPageSlug }) {
     case "parcours":
       return <JourneyPage />;
     case "experiences":
-      return <ExperiencesPage />;
+      return <ExperienceShowcase />;
     case "projets":
       return <ProjectsPage />;
     case "services":
@@ -625,10 +592,21 @@ export default async function MenuSectionPage({
         backgroundImage={page.backgroundImage}
         portraitImage={page.portraitImage}
         portraitAlt={page.portraitAlt}
-        links={[
-          { label: "Retour à l’accueil", href: "/" },
-          { label: "Me contacter", href: "/contact", variant: "outline" },
-        ]}
+        links={
+          slug === "projets"
+            ? [
+                { label: "Explorer mes réalisations", href: "#realisations" },
+                {
+                  label: "Discuter d’un projet",
+                  href: "#demande-projet",
+                  variant: "outline",
+                },
+              ]
+            : [
+                { label: "Retour à l’accueil", href: "/" },
+                { label: "Me contacter", href: "/contact", variant: "outline" },
+              ]
+        }
         facts={[...page.facts]}
       />
       <MenuPageContent slug={slug} />

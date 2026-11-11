@@ -82,7 +82,7 @@ export const experiences = [
     date: "2025 – aujourd’hui",
     title: "Enseignant de TP/TD en informatique et gestion-économie",
     place: "École Nationale Supérieure Polytechnique (ENSP), Université Marien Ngouabi, Brazzaville",
-    logo: "/img/logos/ensp.png",
+    logo: "/img/logo%20entreprise/ENSP%20sans%20background.png",
     logoText: "ENSP",
     details: [
       "Assurer les séances de travaux pratiques et de travaux dirigés en informatique et en gestion-économie auprès des étudiants de l’ENSP.",
@@ -92,7 +92,7 @@ export const experiences = [
     date: "Août – octobre 2025",
     title: "Stagiaire en maintenance mécanique",
     place: "BRALICO (Groupe Castel), Pointe-Noire",
-    logo: "/img/logos/bralico.png",
+    logo: "/img/logo%20entreprise/BRALICO.png",
     logoText: "BRALICO",
     details: [
       "Diagnostiqué les causes racines des pannes de la ligne 1 avec des fiches « 5 Pourquoi », consolidées en fiches REX pour l’ensemble des équipements.",
@@ -458,7 +458,7 @@ export const trainings: Training[] = [
     title: "Atelier de leadership de l’AUSP (AUSP Leadership Workshop)",
     organization: "African Union Students’ Platform (AUSP)",
     organizationMark: "AUSP",
-    logo: "/img/logos/ausp.jpg",
+    logo: "/img/logo%20entreprise/logo%20AUSP.jpg",
     summary: "Atelier de leadership et de développement organisationnel organisé par l’AUSP.",
     description: "L’attestation confirme la participation à l’AUSP Leadership Workshop des 23 novembre et 14 décembre 2024, consacré au leadership, au développement organisationnel et aux Agendas 2030 et 2063.",
     objectives: ["Approfondir les notions de leadership et de développement organisationnel abordées durant l’atelier."],
@@ -748,6 +748,400 @@ export const otherAssociativeRoles = [
   "Secrétaire chargé des relations extérieures de l’Association des étudiants de l’ENSP (AENSP)",
   "Secrétaire chargé de la culture et de l’éducation de l’Association Cri du Cœur",
 ];
+
+export type ExperienceCategory = "Technique" | "Institutionnel" | "Leadership";
+
+export type ProfessionalExperience = {
+  slug: string;
+  category: ExperienceCategory;
+  organization: string;
+  title: string;
+  status: string;
+  period: string;
+  location: string;
+  department: string;
+  service: string;
+  coverImage: string;
+  logo?: string;
+  logoText?: string;
+  summary: string;
+  context: string;
+  missions: string[];
+  achievements: Array<{ context: string; action: string; result: string }>;
+  smartObjectives: Array<{ title: string; objective: string; indicator: string }>;
+  results: string[];
+  skills: Array<{ group: string; items: string[] }>;
+  gallery: Array<{ src: string; alt: string; caption: string }>;
+  documents?: Array<{ label: string; href?: string; note: string }>;
+};
+
+export const professionalExperiences: ProfessionalExperience[] = [
+  {
+    slug: "bralico",
+    category: "Technique",
+    organization: "BRALICO — Brasseries et Limonaderies du Congo",
+    title: "Stagiaire en maintenance mécanique",
+    status: "Stage professionnel",
+    period: "Août – Septembre 2025",
+    location: "Pointe-Noire, République du Congo",
+    department: "Département technique",
+    service: "Service Maintenance Mécanique",
+    coverImage: "/img/BRALICO EN FRANCAIS.jpeg",
+    logo: "/img/logo%20entreprise/BRALICO.png",
+    summary:
+      "Participation aux activités du service Maintenance Mécanique dans un environnement industriel de production et de conditionnement de boissons.",
+    context:
+      "Au sein d’une ligne de production industrielle de boissons, la continuité de la production dépendait des performances et de la fiabilité des équipements. Le stage a permis de développer une lecture technique du fonctionnement d’une installation de conditionnement, à partir de la maintenance préventive, de la correction des anomalies et de l’analyse des causes racines.",
+    missions: [
+      "Participer aux opérations de maintenance préventive et corrective.",
+      "Contribuer au suivi technique des équipements industriels.",
+      "Observer et analyser les dysfonctionnements mécaniques.",
+      "Participer aux opérations de montage et d’installation d’équipements industriels.",
+    ],
+    achievements: [
+      {
+        context: "La soutireuse K-123-626 constituait un point critique de la ligne 1, avec des écarts de fonctionnement qui compliquaient la production et la planification des interventions.",
+        action: "J’ai analysé son fonctionnement, exploité l’historique des pannes et documenté le mode opératoire de l’équipement à partir des observations de terrain et des fiches techniques disponibles.",
+        result: "Cette analyse a permis de mieux comprendre les points de fragilité du système et de renforcer la rigueur du diagnostic avant intervention.",
+      },
+      {
+        context: "Les dysfonctionnements de ligne nécessitaient une méthode structurée pour remonter aux causes profondes et éviter les répétitions de panne.",
+        action: "J’ai appliqué les méthodes d’analyse des causes, notamment les 5 Pourquoi et la méthode Symptôme-Cause-Remède, en lien avec les observations des équipes et les fiches de retour d’expérience.",
+        result: "Le diagnostic a été plus explicite et les décisions d’intervention ont été mieux cadrées, en renforçant la trajectoire de maintenance corrective.",
+      },
+      {
+        context: "L’atelier technique s’appuyait sur les équipements Krones et exigait une bonne coordination avec les différents services de la ligne.",
+        action: "J’ai participé aux opérations liées à l’encaisseuse et à la décaisseuse et à la coordination opérationnelle avec les différents acteurs techniques de l’entreprise.",
+        result: "Cette participation a permis de consolider l’observation pratique des mécanismes de production et d’améliorer la compréhension du système global de conditionnement.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Compréhension des causes racines et amélioration du suivi technique",
+        objective: "Améliorer la maîtrise des anomalies mécaniques en structurant l’analyse des pannes et la documentation technique.",
+        indicator: "Objectif qualitatif : renforcer la qualité du diagnostic et le niveau d’exploitation des fiches de maintenance au sein du service technique.",
+      },
+    ],
+    results: [
+      "Analyse du fonctionnement de la soutireuse K-123-626.",
+      "Exploitation de l’historique des pannes et du mode opératoire.",
+      "Mise en application des méthodes d’analyse 5 Pourquoi et Symptôme-Cause-Remède.",
+      "Participation aux interventions impliquant les équipements Krones pour l’encaisseuse et la décaisseuse.",
+    ],
+    skills: [
+      { group: "Compétences techniques", items: ["Maintenance mécanique", "Analyse des pannes", "Équipements industriels"] },
+      { group: "Méthodes", items: ["Méthode des 5 Pourquoi", "Méthode Symptôme-Cause-Remède"] },
+      { group: "Organisation", items: ["Suivi technique", "Travail en environnement industriel", "HSE"] },
+    ],
+    gallery: [
+      { src: "/img/BRALICO.jpeg", alt: "Vue de l’entreprise BRALICO", caption: "Environnement de production et de conditionnement de boissons." },
+      { src: "/img/BRALICO EN FRANCAIS.jpeg", alt: "Campagne ou visuel institutionnel BRALICO", caption: "Présentation visuelle de l’entreprise." },
+      { src: "/img/BRALICO EN RUSSE.jpeg", alt: "Visuel institutionnel BRALICO en russe", caption: "Mise en image de la marque BRALICO." },
+    ],
+    documents: [{ label: "Attestation ou document de stage", href: "", note: "Document à fournir selon autorisation de publication." }],
+  },
+  {
+    slug: "academie-militaire",
+    category: "Institutionnel",
+    organization: "Académie Militaire Marien Ngouabi",
+    title: "Responsable médiathécaire",
+    status: "Personnel civil — fonction exercée au sein de l’institution",
+    period: "Mars 2026 – aujourd’hui",
+    location: "Brazzaville, République du Congo",
+    department: "Médiathèque / service documentaire",
+    service: "Service documentation et ressources pédagogiques",
+    coverImage: "/img/christ2.jpg",
+    logo: undefined,
+    logoText: "ACMILMNG",
+    summary:
+      "Responsabilité liée à l’organisation, à la gestion et à la valorisation des ressources documentaires et pédagogiques au sein d’un établissement de formation militaire.",
+    context:
+      "Au sein d’une institution de formation, la médiathèque constitue un support stratégique pour la documentation, l’accès aux ressources pédagogiques et le bon fonctionnement des activités de formation. La mission visait à renforcer l’organisation documentaire et la qualité des services rendus aux usagers, dans un environnement institutionnel exigeant.",
+    missions: [
+      "Assurer l’organisation et la gestion de la médiathèque.",
+      "Superviser le classement et la conservation des ressources documentaires.",
+      "Faciliter l’accès aux ressources pédagogiques.",
+      "Contribuer à l’amélioration des services documentaires.",
+      "Participer à la modernisation de la gestion des ressources physiques et numériques.",
+    ],
+    achievements: [
+      {
+        context: "L’organisation documentaire d’un établissement de formation exige une logique de structuration, de hiérarchisation et de fiabilité des ressources.",
+        action: "J’ai contribué à clarifier et à structurer l’organisation documentaire afin d’améliorer la logique de classement et l’accès aux ressources.",
+        result: "Le système documentaire a été rendu plus lisible et mieux adapté aux besoins opérationnels de la médiathèque.",
+      },
+      {
+        context: "Les services documentaires doivent être à la fois accessibles et performants pour soutenir les activités pédagogiques et institutionnelles.",
+        action: "J’ai identifié les besoins d’amélioration du fonctionnement de la médiathèque et participé à des initiatives orientées vers la modernisation des services documentaires.",
+        result: "Les améliorations ont renforcé la capacité de l’institution à mieux organiser et valoriser ses ressources de documentation.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Modernisation du service documentaire",
+        objective: "Améliorer la gestion des ressources documentaires et la qualité d’accès aux ressources pédagogiques en vue d’une meilleure performance des services de la médiathèque.",
+        indicator: "Objectif qualitatif : renforcer la lisibilité, la conservation et la disponibilité des documents pour les usagers institutionnels.",
+      },
+    ],
+    results: [
+      "Structuration de l’organisation documentaire.",
+      "Identification des besoins d’amélioration du fonctionnement de la médiathèque.",
+      "Contribution aux initiatives de modernisation des services.",
+      "Participation aux activités institutionnelles de l’Académie.",
+    ],
+    skills: [
+      { group: "Compétences organisationnelles", items: ["Gestion documentaire", "Organisation", "Administration", "Gestion des ressources"] },
+      { group: "Méthodes", items: ["Analyse des besoins", "Structuration des services", "Transformation numérique"] },
+      { group: "Relationnel", items: ["Service public", "Accompagnement institutionnel", "Gestion de l’information"] },
+    ],
+    gallery: [
+      { src: "/img/christ1.jpg", alt: "Illustration d’un environnement institutionnel", caption: "Cadre de travail institutionnel et académique." },
+      { src: "/img/christ2.jpg", alt: "Illustration de l’Académie Militaire Marien Ngouabi", caption: "Espace de formation et d’organisation institutionnelle." },
+      { src: "/img/Lessengui img2.jpg", alt: "Portrait professionnel de Christ Juvalin LESSENGUI", caption: "Métier de service, organisation et pédagogie." },
+    ],
+  },
+  {
+    slug: "yan-garage",
+    category: "Technique",
+    organization: "Tours Mécaniques",
+    title: "Stage académique au sein Tours Mécaniques",
+    status: "Stage académique",
+    period: "Septembre – Novembre 2023 ; Avril – Juin 2024",
+    location: "Brazzaville, République du Congo",
+    department: "Atelier mécanique",
+    service: "Service mécanique et maintenance des équipements",
+    coverImage: "/img/tour%20m%C3%A9canique.jpg",
+    logoText: "TM",
+    summary:
+      "Stage académique au sein d’un atelier mécanique où j’ai participé à la réparation, au surfaçage et à la documentation de la maintenance des équipements industriels.",
+    context:
+      "L’atelier mécanique constituait un environnement pratique de mise en application des compétences techniques, ensemble de tâches de diagnostic et d’intervention sur les blocs moteurs, les culasses et les équipements d’usinage. Cette expérience a permis de consolider les savoir-faire en mécanique, maintenance préventive et documentation technique.",
+    missions: [
+      "Réparation des blocs moteurs.",
+      "Surfaçage des culasses.",
+      "Rédiger une fiche de maintenance préventive journalière, hebdomadaire, mensuelle, semestrielle et annuelle sur les équipements de Tours Mécaniques.",
+      "Participer au démontage, au remontage et à la remise en état des composants mécaniques.",
+    ],
+    achievements: [
+      {
+        context: "Les blocs moteurs présentaient des défauts de fonctionnement qui nécessitaient un diagnostic précis et une remise en état conforme aux tolérances d’usinage.",
+        action: "J’ai participé à la réparation des blocs moteurs et à la préparation des pièces pour restaurer leur fonctionnement dans de bonnes conditions techniques.",
+        result: "Cette intervention a renforcé ma capacité à travailler avec rigueur sur des composants mécaniques complexes et à comprendre les exigences techniques du reconditionnement.",
+      },
+      {
+        context: "Les culasses devaient être remises en conformité pour garantir l’étanchéité et la performance du moteur.",
+        action: "J’ai pris part au surfaçage des culasses afin de restaurer leur planéité et d’assurer un bon niveau de qualité de travail mécanique.",
+        result: "Cette étape a permis d’améliorer la qualité des interventions et la compréhension des procédés de finition des pièces.",
+      },
+      {
+        context: "Le bon fonctionnement de l’atelier dépendait d’une planification claire de la maintenance et d’une traçabilité des interventions sur les équipements.",
+        action: "J’ai contribué à la rédaction d’une fiche de maintenance préventive journalière, hebdomadaire, mensuelle, semestrielle et annuelle sur les équipements de l’atelier.",
+        result: "Cette documentation a aidé à mieux organiser le suivi technique et à structurer l’entretien des équipements de manière plus méthodique.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Développement des compétences pratiques en mécanique industrielle",
+        objective: "Renforcer les capacités de diagnostic, de réparation et d’entretien des équipements d’atelier dans le cadre d’une maintenance méthodique et fiable.",
+        indicator: "Objectif qualitatif : améliorer la maîtrise du démontage, du remontage, du surfaçage, de la réparation des blocs moteurs et de la documentation de maintenance des équipements.",
+      },
+    ],
+    results: [
+      "Réparation des blocs moteurs.",
+      "Surfaçage des culasses.",
+      "Rédaction d’une fiche de maintenance préventive journalière, hebdomadaire, mensuelle, semestrielle et annuelle sur les équipements de Tours Mécaniques.",
+      "Participation à la remise en état des composants mécaniques et à l’entretien des équipements de l’atelier.",
+    ],
+    skills: [
+      { group: "Compétences techniques", items: ["Mécanique automobile", "Machines-outils", "Rectification", "Surfaçage", "Maintenance mécanique"] },
+      { group: "Méthodes", items: ["Diagnostic", "Travail de précision", "Documentation de maintenance", "Contrôle des pièces"] },
+      { group: "Organisation", items: ["Entretien des équipements", "Planification de maintenance", "Sécurité de l’atelier"] },
+    ],
+    gallery: [
+      { src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80", alt: "Atelier mécanique avec machine-outil et pièce en réparation", caption: "Travail de précision en atelier mécanique." },
+      { src: "/img/christ1.jpg", alt: "Pratique technique et environnement de travail", caption: "Expérience de terrain en atelier." },
+      { src: "/img/christ2.jpg", alt: "Cadre de travail mécanique", caption: "Application pratique des compétences techniques." },
+    ],
+  },
+  {
+    slug: "ausp-congo",
+    category: "Leadership",
+    organization: "AUSP-Congo",
+    title: "Country Director",
+    status: "Responsabilité de direction nationale",
+    period: "Janvier 2026 – aujourd’hui",
+    location: "République du Congo",
+    department: "Direction nationale",
+    service: "Coordination nationale et développement des activités",
+    coverImage: "/img/Certificat AUSP parliament.png",
+    logo: "/img/logo%20entreprise/logo%20AUSP.jpg",
+    summary:
+      "Responsabilité liée à la coordination et au développement des activités nationales de l’organisation, dans le cadre de ses orientations et objectifs institutionnels.",
+    context:
+      "La direction nationale implique une vision de coordination, de mise en cohérence des activités et de développement institutionnel dans un cadre de gouvernance, de partenariats et de mobilisation de la jeunesse. Le poste requiert un leadership clair, une organisation rigoureuse et un accompagnement de projets, en respectant les orientations institutionnelles.",
+    missions: [
+      "Coordonner les activités nationales de l’organisation.",
+      "Organiser et piloter les initiatives nationales.",
+      "Animer et accompagner les équipes.",
+      "Représenter l’organisation à l’échelle nationale et institutionnelle.",
+      "Contribuer aux orientations stratégiques et au développement des initiatives de jeunesse.",
+    ],
+    achievements: [
+      {
+        context: "Une organisation nationale demande une structuration claire des responsabilités et une cohérence entre les priorités operatives et les orientations stratégiques.",
+        action: "J’ai contribué à la coordination des actions nationales et à la structuration d’un cadre de pilotage adapté à la mission institutionnelle de l’organisation.",
+        result: "Le travail a renforcé la lisibilité des responsabilités et la capacité à guider les initiatives dans un cadre de gouvernance plus solide.",
+      },
+      {
+        context: "Le développement institutionnel passe par la qualité de la communication, du pilotage et du soutien aux équipes.",
+        action: "J’ai participé au renforcement du cadre de coordination, à l’accompagnement des équipes et à la mise en cohérence des initiatives de jeunesse et de mobilisation.",
+        result: "L’organisation a pu mieux orienter ses actions et renforcer son ancrage institutionnel.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Mieux structurer l’action nationale",
+        objective: "Renforcer la coordination des activités, l’alignement des projets et la qualité du pilotage institutionnel de l’organisation.",
+        indicator: "Objectif qualitatif : améliorer la cohérence des actions, la diffusion des priorités et l’accompagnement des équipes et des partenaires.",
+      },
+    ],
+    results: [
+      "Coordination nationale.",
+      "Organisation des activités.",
+      "Animation et accompagnement des équipes.",
+      "Représentation institutionnelle.",
+      "Contribution aux orientations stratégiques.",
+    ],
+    skills: [
+      { group: "Leadership", items: ["Leadership", "Gouvernance", "Coordination", "Communication institutionnelle"] },
+      { group: "Méthodes", items: ["Gestion de projets", "Planification", "Pilotage stratégique"] },
+      { group: "Relationnel", items: ["Diplomatie de jeunesse", "Représentation", "Mobilisation"] },
+    ],
+    gallery: [
+      { src: "/img/Certificat AUSP parliament.png", alt: "Visuel institutionnel AUSP Congo", caption: "Représentation et engagement institutionnel au niveau national." },
+      { src: "/img/certificat leadership AUSP.png", alt: "Certificat de leadership AUSP", caption: "Formation et action de leadership au service des initiatives de jeunesse." },
+      { src: "/img/christ1.jpg", alt: "Illustration de leadership et d’engagement", caption: "Approche collective et institutionnelle du leadership." },
+    ],
+  },
+  {
+    slug: "yali-congo-alumni",
+    category: "Leadership",
+    organization: "YALI Congo Alumni",
+    title: "Secrétaire général",
+    status: "Responsabilité associative",
+    period: "Janvier 2026 – aujourd’hui",
+    location: "République du Congo",
+    department: "Secrétariat général",
+    service: "Coordination administrative et organisationnelle",
+    coverImage: "/img/christ2.jpg",
+    logo: "/img/logo%20entreprise/Logo%20YALI%20Congo%20Alumni.png",
+    summary:
+      "Responsabilité de coordination administrative et organisationnelle au sein du réseau des anciens participants du programme YALI au Congo.",
+    context:
+      "Le réseau YALI au Congo requiert une coordination administrative rigoureuse, une bonne gestion des réunions et une mise en cohérence des activités de ses membres. Le poste cherche à soutenir l’organisation du réseau, la communication interne et le suivi des initiatives des alumni dans un cadre institutionnel structuré.",
+    missions: [
+      "Coordonner les activités administratives et organisationnelles.",
+      "Organiser et suivre les réunions.",
+      "Assurer la communication interne.",
+      "Suivre les activités du réseau.",
+      "Appuyer la coordination des initiatives des alumni.",
+    ],
+    achievements: [
+      {
+        context: "La cohérence d’un réseau repose sur la qualité de la communication, du suivi administratif et de la mise en œuvre des décisions.",
+        action: "J’ai contribué à la coordination administrative et à l’assistance de la gouvernance interne du réseau, en appui à l’organisation des activités et des séquences de communication.",
+        result: "Le réseau a pu mieux structurer son fonctionnement et renforcer la coordination entre ses membres et ses responsables.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Renforcer la gouvernance associative",
+        objective: "Améliorer la coordination administrative, le suivi des réunions et l’organisation des initiatives des alumni dans une logique de réseau durable.",
+        indicator: "Objectif qualitatif : augmenter la lisibilité des processus internes et la qualité de la communication au sein du réseau.",
+      },
+    ],
+    results: [
+      "Coordination administrative.",
+      "Organisation et suivi des réunions.",
+      "Communication interne.",
+      "Suivi des activités.",
+      "Appui à la coordination des initiatives des Alumni.",
+    ],
+    skills: [
+      { group: "Leadership", items: ["Leadership", "Coordination", "Gestion administrative", "Communication"] },
+      { group: "Organisation", items: ["Organisation institutionnelle", "Suivi des activités", "Gestion des réunions"] },
+      { group: "Relationnel", items: ["Relations institutionnelles", "Appui aux réseaux", "Mobilisation"] },
+    ],
+    gallery: [
+      { src: "/img/christ1.jpg", alt: "Illustration de leadership associatif", caption: "Coordination, organisation et mobilisation collective." },
+      { src: "/img/christ2.jpg", alt: "Portrait de leadership au Congo", caption: "Réseau et initiative pour le développement communautaire." },
+      { src: "/img/Lessengui img1.jpg", alt: "Image de profil associative", caption: "Accompagnement des acteurs et de la dynamique institutionnelle." },
+    ],
+  },
+  {
+    slug: "ong-bk",
+    category: "Leadership",
+    organization: "ONG-BK",
+    title: "Secrétaire général",
+    status: "Responsabilité associative",
+    period: "Janvier 2024 – aujourd’hui",
+    location: "République du Congo",
+    department: "Secrétariat général",
+    service: "Coordination administrative et développement communautaire",
+    coverImage: "/img/christ1.jpg",
+    logo: "/img/logo%20entreprise/Logo%20ONG%20BK.png",
+    summary:
+      "Participation à la coordination administrative et organisationnelle d’une organisation non gouvernementale engagée dans le développement socio-économique et l’amélioration des conditions de vie.",
+    context:
+      "Les organisations de développement communautaire mobilisent des ressources humaines, des partenariats et des programmes d’action pour améliorer les conditions de vie. Le rôle exercé dans cette structure consistait à contribuer à la coordination des activités, au suivi administratif et à la préparation des terrains d’action en lien avec les missions sociales et éducatives de l’organisation.",
+    missions: [
+      "Contribuer à la coordination administrative.",
+      "Participer à la planification et au suivi des activités.",
+      "Assurer le suivi des communications institutionnelles.",
+      "Contribuer à la coordination des initiatives éducatives, sociales et communautaires.",
+      "Participer au développement des partenariats.",
+    ],
+    achievements: [
+      {
+        context: "Le succès des initiatives communautaires repose sur la qualité du pilotage administratif et la capacité à structurer les partenariats.",
+        action: "J’ai contribué aux tâches de coordination, au suivi des activités et à la préparation des actions éducatives et communautaires avec les parties prenantes.",
+        result: "Les démarches organisationnelles ont été renforcées et la cohérence des interventions de l’ONG a pu être mieux assurée.",
+      },
+      {
+        context: "Les interventions sociales et éducatives nécessitent une logique de coordination entre les initiatives, les acteurs et les ressources disponibles.",
+        action: "J’ai participé au développement des partenariats et à la mise en œuvre de projets orientés vers l’éducation, la communauté et le développement local.",
+        result: "La dynamique de l’organisation a été renforcée autour d’actions plus cohérentes et mieux articulées entre les acteurs concernés.",
+      },
+    ],
+    smartObjectives: [
+      {
+        title: "Renforcer la coordination des actions communautaires",
+        objective: "Améliorer les processus de coordination administrative et organisationnelle afin de mieux soutenir les initiatives éducatives, sociales et communautaires.",
+        indicator: "Objectif qualitatif : renforcer la cohérence entre planification, suivi, communication et partenariats dans la mise en œuvre des projets.",
+      },
+    ],
+    results: [
+      "Projet de distribution de kits scolaires à Mpika.",
+      "Initiative de formation linguistique des jeunes.",
+      "Participation aux actions éducatives et communautaires.",
+      "Contribution aux partenariats et initiatives de développement.",
+    ],
+    skills: [
+      { group: "Leadership", items: ["Gestion de projets", "Coordination", "Administration", "Partenariats"] },
+      { group: "Organisation", items: ["Planification", "Suivi-évaluation", "Communication institutionnelle"] },
+      { group: "Développement communautaire", items: ["Éducation", "Action sociale", "Développement local"] },
+    ],
+    gallery: [
+      { src: "/img/christ1.jpg", alt: "Illustration de travail associatif et communautaire", caption: "Actions de développement local et d’accompagnement communautaire." },
+      { src: "/img/christ2.jpg", alt: "Engagement social et citoyen", caption: "Mobilisation autour des projets éducatifs et communautaires." },
+      { src: "/img/Lessphoto1.jpg", alt: "Action en communauté", caption: "Accompagnement des jeunes et mobilisation collective." },
+    ],
+  },
+];
+
+export function getExperienceBySlug(slug: string) {
+  return professionalExperiences.find((experience) => experience.slug === slug);
+}
 
 export const publications = [
   {
