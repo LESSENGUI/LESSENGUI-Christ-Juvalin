@@ -404,7 +404,33 @@ export const trainings: Training[] = [
     objectives: ["Se former au développement web full-stack junior."],
     skills: ["Développement web full-stack"],
     technologies: ["HTML", "CSS", "JavaScript", "PHP", "MongoDB", "GitHub"],
-    status: "Formation suivie",
+    status: "Attestation obtenue",
+    certificate: {
+      id: "oif-developpement-web-dclic-2025",
+      title: "Attestation OIF — Développement web",
+      sourcePath: "documents_pdf/ATTESTATION OIF DEVEVELOPPEMENT WEB.pdf",
+      url: "/documents_pdf/ATTESTATION%20OIF%20DEVEVELOPPEMENT%20WEB.pdf",
+    },
+  },
+  {
+    slug: "digital-for-government-foundations",
+    category: "administration-developpement-professionnel",
+    date: "Date non précisée",
+    title: "Digital for Government Foundations",
+    organization: "Formation complémentaire",
+    organizationMark: "DG",
+    summary: "Formation sur les fondamentaux du gouvernement numérique.",
+    description:
+      "Formation consacrée aux fondamentaux du gouvernement numérique, attestée par le certificat fourni.",
+    objectives: ["Découvrir les principes fondamentaux du gouvernement numérique."],
+    skills: ["Gouvernement numérique", "Transformation numérique du secteur public"],
+    status: "Certificat obtenu",
+    certificate: {
+      id: "digital-for-government-foundations",
+      title: "Certificat — Digital for Government Foundations",
+      sourcePath: "documents_pdf/Certificat  Digital for Government Foundations.pdf",
+      url: "/documents_pdf/Certificat%20%20Digital%20for%20Government%20Foundations.pdf",
+    },
   },
   {
     slug: "formateurs-instruction-civique-education-morale",
@@ -994,6 +1020,8 @@ export const certificates = [
   "Certificat election & responsabilité_YALINETWORK.pdf",
   "Certificat Éléments de Base des Partenariats Public-Privé_YALINETWORK.pdf",
   "_Attestation__formation_sur_lgalit_filles-garons_dans_lducation.pdf",
+  "ATTESTATION OIF DEVEVELOPPEMENT WEB.pdf",
+  "Certificat  Digital for Government Foundations.pdf",
 ];
 
 export const serviceDetails = [
