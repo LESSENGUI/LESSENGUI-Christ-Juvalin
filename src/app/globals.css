@@ -6715,27 +6715,61 @@ section.section {
   align-items: stretch;
   gap: 16px;
   margin: 0;
+  perspective: 1400px;
 }
 
 .home-skills-section .competency-card {
+  position: relative;
   display: grid;
   min-width: 0;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto 1fr auto;
   gap: 15px;
   padding: 24px;
+  overflow: hidden;
   border: 1px solid #dce9df;
   border-left: 4px solid #168653;
   border-radius: 12px;
-  background: #fff;
+  background: linear-gradient(145deg, #ffffff 0%, #f7fbf8 100%);
   box-shadow: 0 8px 24px rgba(20, 67, 41, 0.045);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transform-style: preserve-3d;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 220ms ease;
+}
+
+.home-skills-section .competency-card::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(122, 211, 164, 0.2), transparent 32%);
+  content: "";
+  pointer-events: none;
+}
+
+.home-skills-section .competency-card-link {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-skills-section .competency-card-link:hover {
+  text-decoration: none;
 }
 
 .home-skills-section .competency-card:hover {
   border-color: #a7d2b5;
   border-left-color: #078c54;
-  box-shadow: 0 14px 30px rgba(10, 68, 42, 0.08);
-  transform: translateY(-3px);
+  box-shadow: 0 22px 38px rgba(8, 68, 41, 0.12);
+  background: linear-gradient(145deg, #ffffff 0%, #eefaf2 100%);
+  transform: translateY(-6px) rotateX(3deg) rotateY(-4deg) scale(1.01);
+}
+
+.competency-card-link-label {
+  justify-self: start;
+  margin-top: 6px;
 }
 
 .competency-card-heading {
@@ -6836,46 +6870,135 @@ section.section {
 
 .detail-story-content {
   display: block;
-  padding-top: 42px;
+  padding-top: 56px;
   padding-bottom: 90px;
 }
 
+.detail-story-content > * {
+  position: relative;
+}
+
 .story-narrative {
-  max-width: 900px;
+  position: relative;
+  max-width: 920px;
   margin: 0 auto 54px;
-  padding: clamp(24px, 4vw, 42px);
-  border-color: #e0eee4;
-  border-radius: 20px;
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid rgba(12, 96, 68, 0.14);
+  border-radius: 30px;
   background:
-    radial-gradient(ellipse at 100% 0%, rgba(201, 233, 211, 0.3), transparent 38%),
-    #fff;
-  box-shadow: 0 14px 40px rgba(18, 59, 38, 0.045);
+    linear-gradient(160deg, rgba(255, 255, 255, 0.99), rgba(244, 250, 247, 0.98)),
+    radial-gradient(circle at top right, rgba(111, 196, 146, 0.2), transparent 28%);
+  box-shadow: 0 26px 64px rgba(17, 46, 35, 0.07);
+  isolation: isolate;
+}
+
+.story-narrative::before {
+  position: absolute;
+  inset: 18px auto 18px 18px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0d7c53 0%, #8ad4aa 100%);
+  content: "";
+  opacity: 0.9;
+}
+
+.story-narrative::after {
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  width: 136px;
+  height: 136px;
+  border: 1px solid rgba(13, 124, 83, 0.1);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 124, 83, 0.08), transparent 62%);
+  content: "";
+  z-index: 0;
 }
 
 .story-narrative p {
+  position: relative;
+  z-index: 1;
   margin: 0;
+  color: #2d4139;
   font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.95;
+  letter-spacing: -0.01em;
+}
+
+.story-narrative p:first-of-type::first-letter {
+  float: left;
+  margin: 0.12em 0.14em 0 0;
+  color: #0d7a52;
+  font-family: var(--font-heading);
+  font-size: 3.5em;
+  font-weight: 800;
+  line-height: 0.88;
 }
 
 .story-narrative p + p {
-  margin-top: 17px;
+  margin-top: 20px;
 }
 
 .story-feature-section {
+  position: relative;
   max-width: 1080px;
   margin: 0 auto;
+  padding: 30px 18px 10px;
+  border: 1px solid rgba(14, 99, 64, 0.11);
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 250, 247, 0.96)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(7, 140, 84, 0.03),
+      rgba(7, 140, 84, 0.03) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+  box-shadow: 0 18px 42px rgba(17, 46, 35, 0.05);
+  overflow: hidden;
+}
+
+.story-feature-section::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(116, 201, 155, 0.12), transparent 24%);
+  content: "";
+  pointer-events: none;
 }
 
 .story-section-heading {
+  position: relative;
   max-width: 720px;
-  margin: 0 auto 28px;
+  margin: 0 auto 30px;
+  padding: 24px 18px 0;
   text-align: center;
 }
 
+.story-section-heading::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(8, 136, 85, 0), rgba(8, 136, 85, 0.76), rgba(8, 136, 85, 0));
+  content: "";
+  transform: translateX(-50%);
+}
+
 .story-section-kicker {
-  display: inline-block;
-  margin-bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(8, 136, 85, 0.18);
+  border-radius: 999px;
+  background: rgba(17, 109, 75, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   color: #078c54;
   font-size: 10px;
   font-weight: 800;
@@ -6908,15 +7031,44 @@ section.section {
 }
 
 .story-commitment-card,
-.impact-highlight-card {
+.impact-highlight-card,
+.activity-highlight-card,
+.ecology-commitment-card {
   position: relative;
   min-width: 0;
   padding: 23px;
   overflow: hidden;
-  border: 1px solid #e0ece4;
-  border-radius: 17px;
-  background: #fff;
-  box-shadow: 0 9px 26px rgba(20, 67, 41, 0.045);
+  border: 1px solid rgba(15, 92, 63, 0.09);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f2faf5 100%);
+  box-shadow: 0 12px 30px rgba(20, 67, 41, 0.05);
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+.story-commitment-card::after,
+.impact-highlight-card::after,
+.activity-highlight-card::after,
+.ecology-commitment-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle, rgba(12, 139, 87, 0.12), transparent 65%);
+  content: "";
+  pointer-events: none;
+}
+
+.story-commitment-card:hover,
+.impact-highlight-card:hover,
+.activity-highlight-card:hover,
+.ecology-commitment-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 136, 85, 0.25);
+  box-shadow: 0 18px 42px rgba(18, 56, 38, 0.07);
 }
 
 .story-commitment-card::before,
@@ -7083,12 +7235,12 @@ section.section {
 
 .story-related-links {
   display: flex;
-  max-width: 1080px;
+  max-width: 1060px;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   margin: 46px auto 0;
-  padding-top: 22px;
+  padding: 18px 20px 0;
   border-top: 1px solid #e2ece5;
 }
 
@@ -7096,16 +7248,29 @@ section.section {
   color: #718078;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .story-related-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border: 1px solid rgba(8, 136, 85, 0.18);
+  border-radius: 999px;
+  background: rgba(8, 136, 85, 0.04);
   color: #087c4c;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
 }
 
 .story-related-links a:hover {
+  background: rgba(8, 136, 85, 0.08);
+  box-shadow: 0 10px 22px rgba(8, 136, 85, 0.08);
+  transform: translateY(-1px);
   color: #075d3a;
 }
 
@@ -8079,11 +8244,37 @@ section.section {
 }
 
 .service-focus-card {
+  position: relative;
   min-height: 122px;
   padding: 18px;
+  overflow: hidden;
   border: 1px solid #e0ece4;
   border-radius: 14px;
-  background: #fff;
+  background: linear-gradient(145deg, #ffffff 0%, #f5faf7 100%);
+  box-shadow: 0 7px 18px rgba(15, 64, 42, 0.04);
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.service-focus-card::before {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(110, 201, 152, 0.16), transparent 62%);
+  content: "";
+  pointer-events: none;
+}
+
+.service-focus-card:hover {
+  border-color: #b0d8bd;
+  box-shadow: 0 18px 30px rgba(10, 59, 41, 0.08);
+  transform: translateY(-4px) rotateX(3deg) rotateY(-3deg);
+  background: linear-gradient(145deg, #ffffff 0%, #edf8f1 100%);
 }
 
 .service-focus-card > span {
@@ -9501,6 +9692,10 @@ body.motion-enabled main .motion-reveal {
 body.motion-enabled main .motion-reveal.motion-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+body.motion-enabled main .home-skills-section .motion-reveal {
+  opacity: 1;
 }
 
 ::view-transition {

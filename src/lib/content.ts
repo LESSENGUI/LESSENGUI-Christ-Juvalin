@@ -660,6 +660,134 @@ export const skillCategories = [
   },
 ];
 
+export const skillDetails = [
+  {
+    slug: "maintenance-industrielle-mecanique",
+    title: "Maintenance industrielle & mécanique",
+    summary:
+      "Le domaine de la maintenance industrielle relie la fiabilité des équipements, la sécurité des opérations et la continuité des activités productives.",
+    overview:
+      "J’interviens dans le diagnostic technique, l’entretien des machines, la résolution des pannes et l’amélioration de la performance des systèmes industriels. L’objectif est d’assurer que les installations restent fiables, sûres et efficaces dans des environnements exigeants.",
+    focus: [
+      "Maintenance préventive et corrective des lignes et équipements",
+      "Diagnostic des pannes et analyse des causes racines",
+      "Suivi technique et optimisation de la performance industrielle",
+      "Travail de précision sur les systèmes mécaniques et moteurs",
+    ],
+    outcomes: [
+      "Une meilleure disponibilité des équipements et une réduction des interruptions de production.",
+      "Des interventions plus sûres, plus structurées et mieux documentées.",
+      "Une optimisation de la performance industrielle et des capacités d’entretien.",
+    ],
+    metrics: [
+      { label: "Spécialité", value: "Mécanique & maintenance" },
+      { label: "Méthode", value: "5 Pourquoi & RCA" },
+      { label: "Valeur", value: "Fiabilité & sécurité" },
+    ],
+    skills: skillCategories[0].skills,
+  },
+  {
+    slug: "gestion-projets-administration",
+    title: "Gestion de projets & administration",
+    summary:
+      "Ce domaine met en avant la planification, la coordination, la tenue des dossiers et la performance des projets à travers une gestion rigoureuse et orientée résultats.",
+    overview:
+      "La gestion de projets est un levier majeur pour transformer des idées en actions concrètes. J’accorde une grande importance à la structuration, au suivi, à la gouvernance et à la qualité de la documentation administrative, car une initiative ne prend réellement un sens que lorsqu’elle est correctement pilotée, évaluée et rendue compte.",
+    focus: [
+      "Cadrage stratégique, planification et suivi des activités",
+      "Coordination d’équipes et gestion des ressources",
+      "Administration, organisation des dossiers et reporting",
+      "Suivi-évaluation des projets et gestion des livrables",
+    ],
+    outcomes: [
+      "Des projets plus lisibles, mieux pilotés et plus faciles à suivre.",
+      "Une meilleure qualité de gestion administrative et d’information.",
+      "Des organisations plus performantes et plus responsables dans la gestion de leurs ressources.",
+    ],
+    metrics: [
+      { label: "Focus", value: "Pilotage & suivi" },
+      { label: "Cadre", value: "Administration & reporting" },
+      { label: "Valeur", value: "Clarté & impact" },
+    ],
+    skills: skillCategories[1].skills,
+  },
+  {
+    slug: "leadership-gouvernance",
+    title: "Leadership & gouvernance",
+    summary:
+      "Le leadership et la gouvernance sont au cœur de la capacité à mobiliser les personnes, structurer les responsabilités et faire avancer des initiatives de manière collective.",
+    overview:
+      "Je conçois le leadership comme un service à la communauté et à l’intérêt collectif. Il repose sur la transparence, la confiance, la capacité à organiser les efforts et à faire émerger des décisions justes et utiles à la communauté. La gouvernance est alors à la fois une méthode de travail et une culture de responsabilité.",
+    focus: [
+      "Leadership responsable et mobilisation des équipes",
+      "Bonne gouvernance et coordination des acteurs",
+      "Communication, diplomatie et engagement communautaire",
+      "Organisation et accompagnement de projets de développement social",
+    ],
+    outcomes: [
+      "Des équipes mieux organisées, plus motivées et mieux alignées sur un objectif partagé.",
+      "Des initiatives plus crédibles et plus durables dans le temps.",
+      "Une gouvernance plus inclusive, plus responsable et plus orientée vers le service public.",
+    ],
+    metrics: [
+      { label: "Valeur", value: "Engagement" },
+      { label: "Cadre", value: "Jeunesse & communauté" },
+      { label: "Mission", value: "Impact local" },
+    ],
+    skills: skillCategories[2].skills,
+  },
+  {
+    slug: "numerique-stem-bureautique",
+    title: "Numérique, STEM & bureautique",
+    summary:
+      "Ce domaine réunit les compétences digitales, les outils de productivité, les sciences et les technologies utiles à la formation, à l’innovation et à la transformation des organisations.",
+    overview:
+      "Je travaille à la rencontre entre les technologies, la pédagogie et la performance organisationnelle. La maîtrise des outils numériques, le développement web et la culture STEM sont aujourd’hui essentiels pour renforcer les compétences des jeunes, améliorer la gestion des connaissances et développer des solutions adaptées aux réalités locales.",
+    focus: [
+      "Développement web et création d’outils numériques",
+      "Programmation, robotique et culture STEM",
+      "Productivité digitale, bureautique et gestion documentaire",
+      "Formation de jeunes à l’usage des technologies de demain",
+    ],
+    outcomes: [
+      "Une meilleure capacité à créer des solutions numériques utiles et accessibles.",
+      "Des individus plus préparés à travailler avec les technologies du futur.",
+      "Un renforcement des savoir-faire numériques au service des projets et des communautés.",
+    ],
+    metrics: [
+      { label: "Stack", value: "Web, C, Python" },
+      { label: "Public", value: "Jeunes & équipes" },
+      { label: "But", value: "Innovation & inclusion" },
+    ],
+    skills: skillCategories[3].skills,
+  },
+  {
+    slug: "sciences-communication-langues",
+    title: "Sciences, communication & langues",
+    summary:
+      "Ce domaine rassemble les fondations scientifiques, la capacité à expliquer clairement, la communication et la polyvalence linguistique nécessaires à la réussite professionnelle et sociale.",
+    overview:
+      "Les sciences renforcent la logique, la méthode et la capacité à résoudre des problèmes. La communication permet de rendre cette compréhension utile aux autres. Les langues, quant à elles, facilitent l’accès aux connaissances, aux échanges et à la collaboration internationale. Cette combinaison est essentielle pour construire un parcours à la fois technique, professionnel et citoyen.",
+    focus: [
+      "Formation scientifique et logique de résolution de problèmes",
+      "Rédaction, pédagogie et transmission des savoirs",
+      "Communication claire et travail en environnement multiculturel",
+      "Maîtrise des langues pour la collaboration et l’échange",
+    ],
+    outcomes: [
+      "Une meilleure capacité à apprendre, à enseigner et à expliquer des idées complexes avec clarté.",
+      "Des compétences utiles pour la recherche, la formation et l’échange professionnel.",
+      "Un positionnement plus solide dans des contextes multi-acteurs et multilingues.",
+    ],
+    metrics: [
+      { label: "Compétence", value: "Méthode & pédagogie" },
+      { label: "Langues", value: "Français + anglais + langues locales" },
+      { label: "Valeur", value: "Clarté & compréhension" },
+    ],
+    skills: skillCategories[4].skills,
+  },
+];
+
 export function getTrainingCertificateUrl(training: Training) {
   return training.certificate?.url;
 }
@@ -1566,9 +1694,13 @@ export const storyDetails = [
     intro:
       "Né à Divenié, dans le département du Niari, j’ai grandi entre épreuves, solidarité et rêves d’avenir. Ce récit retrace le chemin d’un enfant du village devenu acteur de son propre parcours.",
     paragraphs: [
-      "Mon parcours est marqué par une grande curiosité pour les sciences et les technologies, ainsi qu’un désir profond d’apprendre et d’agir.",
-      "À travers les études, les stages et les responsabilités associatives, j’ai appris à relier le travail technique, le sens social et l’ambition collective.",
-      "Aujourd’hui, je cherche à construire un parcours où la compétence technique sert le développement durable et la transformation des communautés.",
+      "Mon histoire ne commence pas dans un grand centre urbain, mais dans une réalité où les savoirs étaient précieux et où la persévérance venait souvent des personnes qui vous apprennent à tenir debout. Divenié, mon village natal, m’a donné des racines solides : une culture de l’effort, une sensibilité aux réalités sociales et une capacité d’observation qui m’a longtemps guidé dans mes choix. J’y ai compris très tôt que le destin ne se reçoit pas comme une promesse, il se construit au prix d’une discipline quotidienne et d’une volonté de ne jamais se laisser définir par les limites du cadre dans lequel on grandit.",
+      "Très jeune, j’ai développé une curiosité très vive pour les mécanismes du monde qui m’entourait. Ce n’était pas seulement le goût de la lecture ou de l’école ; c’était aussi l’envie de comprendre pourquoi les choses fonctionnent, pourquoi une machine s’arrête, pourquoi la matière résiste, pourquoi certaines structures se dégradent et d’autres tiennent. Cette ouverture intellectuelle a progressivement donné naissance à un rapport profond au savoir scientifique. Ce rapport n’était pas purement académique ; il était surtout une manière de penser : analyser, questionner, expérimenter, comparer, corriger et avancer malgré l’incertitude.",
+      "La physique, la mécanique et le travail technique ont fini par devenir des repères essentiels de mon orientation. Au fil des années, j’ai découvert chez moi une fascination pour les systèmes, pour leur logique interne, pour la manière dont une pièce, un mécanisme ou une chaîne de production révèle l’intelligence d’un ensemble. Cette découverte a renforcé mon engagement envers les sciences et l’ingénierie, notamment l’électromécanique et la maintenance industrielle. J’ai pris conscience que le monde industriel n’est pas seulement un cadre de production : c’est une toile de connaissances, un lieu où l’analyse, la précision et la persévérance peuvent avoir un impact réel sur la vie des communautés.",
+      "Au-delà des études, ma maturité s’est construite dans la confrontation au terrain, dans les relations humaines et dans les responsabilités associatives. J’ai appris que le développement n’est pas seulement une affaire de diplôme ou de performance individuelle ; c’est avant tout une affaire de capacité à organiser, à écouter et à servir. C’est cette conviction qui m’a poussé à m’engager au sein d’organisations de jeunesse, à participer à des projets d’éducation, à des initiatives de cohésion sociale et à des programmes destinés à faire grandir les talents et les compétences locales.",
+      "Les difficultés n’ont pas manqué : le besoin de réussir, la pression des attentes, les limites d’un environnement parfois exigeant, la nécessité de me reconstruire face à l’incertitude. Mais ces épreuves ont aussi été des maîtres. Elles m’ont appris à être discipliné, à travailler sans attendre une reconnaissance immédiate, à tenir les promesses que je me fais parfois seul, dans les moments où l’enthousiasme n’est pas le plus fort. Le travail, pour moi, n’est pas seulement une activité ; c’est une forme de responsabilité envers soi-même, envers les autres et envers l’avenir que l’on souhaite construire.",
+      "Aujourd’hui, je me vois comme quelqu’un qui a hérité de la matière d’un village, de la rigueur d’un étudiant scientifique et de la vision d’un acteur qui veut transformer des compétences en impact. Je crois profondément que la connaissance scientifique, la capacité technique et le leadership doivent se compléter pour résoudre les problèmes concrets de nos sociétés. Mon ambition n’est pas de rester dans une logique de simple exécution ; elle est de contribuer à une Afrique plus compétente, plus industrielle, plus juste, plus digne et plus capable de produire ses propres solutions.",
+      "Je veux donc continuer à apprendre, à innover, à former, à servir et à agir. Mon parcours n’a pas été linéaire, mais il a eu une direction claire : devenir un professionnel capable d’allier science, ingénierie, leadership et engagement humaniste pour transformer des réalités locales en opportunités de développement durable.",
     ],
   },
   {
@@ -1577,9 +1709,13 @@ export const storyDetails = [
     intro:
       "Le leadership prend tout son sens lorsqu’il transforme une responsabilité en action collective, structurée et utile aux communautés.",
     paragraphs: [
-      "De la représentation institutionnelle à la coordination de projets, mes engagements m’amènent à fédérer des équipes, à organiser l’action et à créer des espaces où les jeunes peuvent prendre part aux décisions.",
-      "Au sein de l’AUSP Congo et de YALI Congo Alumni, je contribue à structurer la gouvernance, à définir des priorités et à faire avancer des programmes liés au leadership, à l’éducation et à la citoyenneté. Avec l’ONG-BK et Adelphi Holding, cet engagement se prolonge dans des actions de terrain, de formation et d’autonomisation.",
-      "Cette expérience m’a appris qu’un leadership durable repose autant sur l’écoute et la coopération que sur la capacité à planifier, mobiliser des partenaires, suivre les résultats et transmettre des compétences.",
+      "Je conçois le leadership comme un service, pas comme une posture. Un véritable leader n’est pas celui qui parle le plus ou qui occupe un poste de responsabilité ; c’est celui qui sait organiser les forces d’un groupe, clarifier les objectifs, donner confiance aux autres et créer les conditions d’un progrès durable. Dans un contexte africain où les défis sociaux, économiques, institutionnels et pédagogiques sont nombreux, le leadership ne peut être ni improvisé ni individualiste. Il doit être réfléchi, responsable et orienté vers l’intérêt collectif.",
+      "Le leadership transformationnel est celui qui m’a le plus inspiré. Il suppose d’avoir une vision claire, d’être capable d’élever les capacités des autres, de mobiliser les talents autour d’un objectif partagé et de faire émerger des dynamiques de changement plutôt que de simples actions ponctuelles. Dans cette logique, le leadership est un acte d’anticipation : il s’agit de préparer les futures générations à mieux agir, mieux décider et mieux servir la communauté. C’est le sens que j’essaie de donner à mes responsabilités au sein des organisations auxquelles j’appartiens.",
+      "Mes engagements à l’AUSP, à YALI Congo Alumni et à l’ONG-BK illustrent cette approche. À l’AUSP, la question est de structurer un leadership jeune capable de s’inscrire dans les agendas continentaux de développement, de bonne gouvernance et de transformation sociale. À YALI Congo Alumni, le défi est davantage institutionnel et pédagogique : harmoniser des initiatives de leadership, de citoyenneté, d’entrepreneuriat et de formation, afin que les alumni deviennent des acteurs utiles sur leur territoire. À l’ONG-BK, l’accent est mis sur l’impact concret : organiser des projets, accompagner des jeunes, mobiliser les ressources et transformer l’engagement associatif en actions visibles pour les communautés.",
+      "Dans toutes ces structures, j’ai appris que la gouvernance n’est pas seulement une question de règles ou de procédure ; elle est avant tout une question de confiance, de coordination et de redevabilité. La qualité d’une organisation dépend de la manière dont ses membres produisent des décisions, partagent des responsabilités, assurent un suivi sérieux et rendent compte des résultats. Cette philosophie est essentielle pour les jeunes leaders africains, qui doivent apprendre à allier vision stratégique, discipline administrative et capacité de mobilisation.",
+      "Le leadership au service des communautés suppose aussi une dimension de dialogue et de cohésion. Dans les sociétés où les tensions sociales, les clivages politiques et les inégalités peuvent fragiliser la confiance collective, il faut être capable de rapprocher les acteurs, d’amplifier les initiatives positives et d’ouvrir des espaces de débat constructif. C’est dans cette logique que j’ai contribué à des dialogues communautaires, à des événements de sensibilisation et à la coordination de projets académiques et civiques. Le leadership ne se mesure pas seulement à la grandeur de la vision ; il se mesure à la qualité de l’impact local qu’il produit.",
+      "Je pense aussi à l’exemple de figures historiques comme Nelson Mandela, Kwame Nkrumah, Patrice Lumumba et d’autres penseurs de l’Afrique et du monde. Ils nous rappellent que le leadership n’est pas seulement une affaire de décisions de haut niveau ; il s’inscrit dans des luttes de fond pour la dignité, la justice, l’éducation et la souveraineté. À cette échelle, la responsabilité des jeunes est immense. Nous portons à la fois la mémoire des générations qui ont lutté et le devoir de construire les institutions et les compétences qui permettront à l’Afrique de se transformer durablement.",
+      "C’est pourquoi je cherche à développer un leadership à la fois stratégique et humble : stratégique parce qu’il s’appuie sur des plans, des priorités et des résultats ; humble parce qu’il écoute, parce qu’il apprend et parce qu’il sait que l’influence réelle vient de la confiance créée dans les relations humaines. J’assume cette conviction : le leadership africain du XXIe siècle doit être bâtit sur la connaissance, la discipline, la coopération et la capacité à faire émerger de nouvelles opportunités pour les jeunes et pour les communautés.",
     ],
   },
   {
@@ -1588,8 +1724,12 @@ export const storyDetails = [
     intro:
       "Des dialogues communautaires aux rendez-vous universitaires, ces activités traduisent une même volonté : réunir les personnes, faire circuler les savoirs et créer des occasions d’apprendre et d’agir.",
     paragraphs: [
-      "J’ai contribué à des initiatives civiques et académiques dans le Niari et à Brazzaville. Elles ont pris des formes différentes — dialogue public, distribution de kits scolaires, programmation STEM et rencontre universitaire — mais reposent toutes sur la préparation, la coordination et le travail avec les acteurs concernés.",
-      "Voici quelques repères de ces activités, avec leurs dates et les éléments documentés. Ils montrent comment l’organisation d’événements peut soutenir la cohésion sociale, l’accès à l’éducation et l’intérêt des jeunes pour les sciences.",
+      "Au-delà des responsabilités formelles, j’ai toujours cherché à rendre visibles les compétences, la créativité et les talents présents dans mon environnement. Mes activités se répartissent dans plusieurs domaines : l’ingénierie, la formation, le leadership, la cohésion sociale et l’accès aux technologies. Chacune de ces initiatives illustre une même logique : associer les savoirs à des projets concrets, puis donner aux participants une chance de s’approprier leur développement.",
+      "Dans le domaine de l’ingénierie et de la maintenance industrielle, mon expérience chez BRALICO a été une vraie école de discipline. J’ai contribué à la maintenance des équipements de la ligne de conditionnement, participé à des opérations de dépannage et observé de près la manière dont les systèmes industriels fonctionnent en production réelle. Cela m’a permis de comprendre la relation entre la disponibilité des machines, la qualité des interventions et l’impact global sur la performance d’une entreprise. La maintenance, loin d’être un simple entretien technique, est un levier de sécurité, de continuité et d’efficacité.",
+      "Dans le domaine de l’informatique et de la transformation numérique, j’ai renforcé ma posture de formateur et de facilitateur. J’ai assisté à des activités pédagogiques en informatique, participé à des programmes de développement numérique, à la gestion de ressources documentaires et à des formations de sensibilisation aux outils technologiques. Plus largement, je suis convaincu que la transformation numérique doit être accessible aux jeunes, dès le niveau local, dans des formats qui leur permettent d’acquérir des compétences utiles, concrètes et directement applicables à la vie professionnelle.",
+      "Dans le domaine de la formation et de la transmission des connaissances, j’ai pris part à des dispositifs d’encadrement, d’animation et d’amplification des sciences et des technologies. Que ce soit pour l’organisation d’ateliers, la sensibilisation à la robotique ou la diffusion d’initiatives académiques, j’ai voulu donner à la transmission un caractère concret et inspirant. J’ai constaté que le plus grand impact ne vient pas seulement des contenus, mais de la manière dont ils sont rendus vivants, accessibles et motivants pour les publics concernés.",
+      "Enfin, dans le domaine du leadership et de la gestion de projet, mes activités associatives ont mis en relief l’importance de la planification, de la coordination et de la mobilisation. J’ai contribué à des projets au niveau universitaire, communautaire et institutionnel, jouant parfois le rôle d’initiateur, parfois celui de coordonnateur ou de gestionnaire de ressources. Ces expériences m’ont appris qu’une bonne initiative ne suffit pas : il faut la transformer en programme structuré, à l’aide d’un calendrier, d’objectifs clairs, d’un suivi rigoureux et d’une communication fluide entre les acteurs.",
+      "Les repères documentés de ces activités — la deuxième et la troisième édition de NDOSSI ONE, les Assises de Divenié, la distribution de kits scolaires, ENSP-Connecte et d’autres initiatives — montrent un engagement continu. Ils ne sont pas de simples événements ; ils constituent autant d’étapes d’une approche globale de la transformation sociale. En organisant ces actions, je cherche à faire naître des opportunités d’apprentissage, à renforcer le tissu associatif et à créer des espaces où les jeunes peuvent s’impliquer, se former et agir.",
     ],
   },
   {
@@ -1598,9 +1738,12 @@ export const storyDetails = [
     intro:
       "De Divenié à Brazzaville, mon parcours s’est construit étape par étape : une formation scientifique, une spécialisation en maintenance industrielle et des expériences qui relient l’apprentissage au terrain.",
     paragraphs: [
-      "Après le BEPC obtenu dans le parcours suivi au CEG de Divenié, j’ai poursuivi mes études au lycée de Nkayi où j’ai préparé un baccalauréat scientifique, série C. Cette base m’a conduit vers la physique, puis vers la maintenance industrielle à l’Université Marien Ngouabi et à l’École Nationale Supérieure Polytechnique.",
-      "Les stages en atelier de mécanique générale et chez BRALICO m’ont permis de confronter les enseignements aux réalités des équipements, du diagnostic et de la maintenance. L’enseignement et la gestion documentaire numérique prolongent aujourd’hui ce parcours dans la transmission et les services numériques.",
-      "La chronologie ci-dessous rassemble les étapes de formation et les expériences professionnelles documentées dans mon parcours.",
+      "Mon parcours académique a commencé au CEG de Divenié, où j’ai obtenu le BEPC, puis a continué au lycée de Nkayi avec la préparation d’un baccalauréat scientifique série C. Cette étape a été décisive, car elle a posé les fondations d’une vraie sensibilité pour les sciences exactes. Le choix de la filière scientifique ne relevait pas seulement d’un profil académique ; il venait d’une curiosité profonde pour la matière, pour la logique, pour les relations entre observation, théorie et compréhension du monde physique.",
+      "Par la suite, j’ai poursuivi des études dans le domaine de la physique et de la maintenance industrielle. Le goût des sciences fondamentales s’est élargi vers des disciplines plus concrètes, comme la mécanique, l’électromécanique, l’énergie, les systèmes industriels et les méthodes de maintenance. C’est à ce moment-là que j’ai compris la valeur du lien entre l’abstraction théorique et la pratique de terrain. La science n’a plus été seulement un objet d’étude : elle est devenue un outil de compréhension des machines, des flux, des défaillances et des solutions techniques.",
+      "Les stages et expériences de terrain ont renforcé cette perspective. En mécanique générale, j’ai été confronté à la réalité des blocs moteurs, des culasses, des vilebrequins et des systèmes d’injection. Chez BRALICO, j’ai observé les exigences d’une ligne de production vraie : disponibilité des équipements, tri des pannes, planification des interventions, analyse des causes et organisation de la maintenance. Ce type d’expérience est précieux car il montre qu’un ingénieur ne se limite pas à une théorie : il doit faire preuve de rigueur, d’esprit d’analyse et de capacité à travailler sous pression, tout en gardant le sens de la sécurité et du rendement.",
+      "J’ai également élargi mon parcours vers l’informatique, la gestion numérique et l’enseignement. Cette dimension est essentielle parce qu’elle me permet de relier la technique à l’accès au savoir et à la diffusion des compétences. L’informatique me donne des outils pour structurer les données, organiser les informations, mieux gérer la documentation et créer des solutions utiles pour des organisations ou des communautés. C’est dans cette logique que j’ai développé un intérêt croissant pour la cybersécurité, la science des données, l’intelligence artificielle appliquée à l’industrie et les systèmes intelligents.",
+      "Aujourd’hui, mon intérêt scientifique s’étend sur plusieurs domaines : mécanique des solides, résistance des matériaux, thermodynamique, transferts thermiques, électromagnétisme, automatique et systèmes asservis, électrotechnique, énergétique, mécatronique, génie industriel, maintenance prédictive, IA appliquée à l’industrie et cybersécurité industrielle. Ces disciplines ne sont pas seulement des matières à étudier ; elles correspondent à des enjeux majeurs pour les industries du futur, la qualité des équipements, la sécurité des systèmes et la performance des organisations. Je vois dans ces domaines le cœur d’une stratégie d’innovation industrielle utile à l’Afrique.",
+      "Mon parcours n’est donc ni seulement technique ni seulement associatif. Il est le produit d’une maturation continue, à la fois académique et professionnelle. Ce qui me guide aujourd’hui est la volonté de poursuivre une spécialisation en électromécanique et en génie industriel, avec des capacités de recherche appliquée, de pilotage technique et de leadership. Mon ambition est de devenir un professionnel capable d’intégrer l’expertise scientifique, la gestion de projets, l’innovation technologique et la transformation sociale dans un même schéma de développement durable.",
     ],
   },
   {
@@ -1609,9 +1752,11 @@ export const storyDetails = [
     intro:
       "La transition écologique relie les enjeux climatiques mondiaux aux choix et aux compétences qui peuvent faire évoluer les pratiques localement.",
     paragraphs: [
-      "Mon engagement sur ce sujet se traduit par une formation consacrée aux négociations sur le changement climatique pour les jeunes négociateurs africains, ainsi que par ma contribution aux initiatives climatiques et à la transition écologique locale avec l’ONG-BK.",
-      "Dans ce cadre, j’appuie notamment la formation de jeunes en économie verte et en innovation. Cette démarche complète mon intérêt pour le développement durable : comprendre les enjeux, renforcer les capacités et relier les apprentissages aux réalités du territoire.",
-      "La transition demande des connaissances, du dialogue et des solutions adaptées aux communautés. Elle représente un champ d’apprentissage et d’action où les jeunes peuvent prendre part aux transformations de leur environnement.",
+      "La transition écologique est aujourd’hui un enjeu majeur pour l’Afrique, mais elle ne peut être pensée comme une simple importation de modèles extérieurs. Elle doit être abordée dans sa logique locale, avec le souci de l’efficacité énergétique, de la durabilité des équipements, de la gestion responsable des ressources et de la justice sociale. Dans les industries et les villes, la profondeur du problème ne réside pas seulement dans la consommation d’énergie ; elle passe aussi par la manière dont nous concevons les installations, la maintenance, les matériaux et les systèmes de production.",
+      "Sur le plan scientifique, la transition écologique exige de comprendre des principes fondamentaux : la thermodynamique, les pertes énergétiques, l’efficacité des machines, la gestion des flux de matière et d’énergie, la performance des systèmes de production et les effets environnementaux de l’exploitation industrielle. Quand une installation est mal entretenue, elle consomme davantage, subit davantage de perforations techniques et entraîne des pertes non seulement économiques, mais aussi écologiques. C’est pourquoi la maintenance durable, la réduction des déperditions énergétiques et le recyclage des ressources constituent des piliers essentiels d’une transition crédible.",
+      "Les énergies renouvelables, l’hydrogène, l’économie circulaire, la valorisation des déchets industriels et la décarbonation des processus sont aujourd’hui des champs d’innovation de premier plan. Mais ces transformations ne seront utiles que si elles sont adaptées à notre contexte. Le développement d’une stratégie de transition en Afrique doit tenir compte des capacités locales, du financement, des infrastructures, du niveau de développement industriel et du rôle des jeunes dans la conception des solutions. À ce titre, les jeunes doivent être formés non seulement à la sensibilisation environnementale, mais aussi à la compréhension technique des systèmes et à la gestion de projets durables.",
+      "Je vois aussi le rôle essentiel des organisations et des communautés. L’économie verte ne peut se réduire à une rhétorique ; elle exige des programmes concrets : maintenance des équipements, optimisation des process, réduction des déchets, meilleure gestion des ressources naturelles, sensibilisation aux usages responsables et développement de solutions adaptées aux réalités territoriales. L’ONG-BK, par exemple, a été un cadre pertinent pour penser cette transition à travers la formation, l’innovation et l’autonomisation des jeunes. Ce sont des leviers qui permettent d’associer environnement, développement social et potentiel créatif des générations montantes.",
+      "Ce que je retiens surtout, c’est qu’une transition écologique réussie ne doit pas être pensée comme un sacrifice ni comme une contrainte. Elle est aussi une opportunité de modernisation, de productivité et de souveraineté. Elle ouvre des perspectives nouvelles dans l’industrie, la recherche, l’énergie, l’agriculture, les services et la gestion territoriale. Mon engagement sur cette question est donc à la fois scientifique, social et politique : il consiste à faire comprendre que la durabilité n’est pas une valeur abstraite, mais une logique de gestion, d’innovation et de responsabilité collective.",
     ],
   },
   {
@@ -1620,9 +1765,11 @@ export const storyDetails = [
     intro:
       "Faire du développement une réalité, c’est relier les besoins du terrain aux compétences, aux partenariats et aux initiatives qui ouvrent des perspectives durables.",
     paragraphs: [
-      "Mon engagement s’articule autour de leviers complémentaires : prévenir les tensions et renforcer la cohésion, élargir l’accès à l’éducation et aux sciences, soutenir l’inclusion, puis donner aux jeunes des outils pour agir dans leur environnement.",
-      "Ces leviers prennent forme dans des initiatives concrètes : un dialogue communautaire à Divenié, des événements STEM à l’Université Denis Sassou Nguesso, des programmes d’autonomisation avec l’ONG-BK et des formations technologiques destinées aux jeunes du Congo et de la RDC.",
-      "Les chiffres témoignent de l’ampleur de certaines actions, mais l’impact se mesure aussi dans les capacités acquises, les liens créés et les projets que les participants peuvent ensuite faire grandir. C’est pourquoi je privilégie la coopération avec les communautés, les établissements et les partenaires, ainsi que le suivi des activités et de leurs résultats.",
+      "Mon idée du développement est largement orientée par l’idée que le capital humain est le premier moteur des transformations sociales et économiques. Un pays se développe lorsqu’il a des personnes éduquées, des compétences solides, des institutions capables de guider les projets et des jeunes qui ont confiance en leur capacité à contribuer au changement. C’est pourquoi je mets tant l’accent sur l’éducation scientifique, l’employabilité, la formation professionnelle, l’innovation industrielle et la participation citoyenne. Le développement ne se limite pas aux infrastructures : il passe surtout par les capacités humaines qui les font fonctionner et les faire prospérer.",
+      "L’éducation scientifique et technique est à la base de toute transformation durable. Les systèmes éducatifs doivent mieux préparer les jeunes aux réalités de l’économie moderne, notamment aux métiers de l’industrie, de la maintenance, des technologies numériques, des sciences de données et de la cybersécurité. En renforçant l’accès à ces compétences, on ouvre des perspectives de création d’emplois, de mieux-être social et d’autonomie économique. C’est également dans cette logique que j’appuie des programmes de formation, des ateliers STEM et des initiatives d’autonomisation des jeunes, particulièrement dans les contextes où l’accès à l’innovation reste limité.",
+      "L’Afrique a besoin d’une industrialisation intelligente, fondée sur la qualité des compétences, la recherche appliquée et la gouvernance. Cela implique de renforcer les infrastructures, de créer des écosystèmes d’innovation, d’encourager l’entrepreneuriat et de rapprocher les universités, les institutions, les entreprises et les communautés. La transformation numérique, l’innovation industrielle et la coopération internationale sont des leviers essentiels, mais ils ne prennent tout leur sens que s’ils sont intégrés à une vision de développement plus large, fondée sur la souveraineté technique, la solidarité et la justice sociale.",
+      "Dans cette perspective, je veux contribuer à la construction d’un environnement où les jeunes, en particulier les femmes et les jeunes hommes, disposent des compétences et des opportunités nécessaires pour agir. Cela passe par la création d’espaces d’apprentissage, la coordination de projets, l’établissement de partenariats solides, et la promotion d’une gouvernance publique plus responsable et plus centrée sur l’intérêt général. Les Objectifs de développement durable et l’Agenda 2063 de l’Union africaine constituent des repères essentiels pour orienter ce travail, car ils rappellent que le développement doit être inclusive, durable et cohérent avec les aspirations des peuples africains.",
+      "Mon ambition à long terme est claire. Je veux devenir un professionnel capable d’allier expertise scientifique, ingénierie, innovation technologique et leadership pour contribuer à la transformation industrielle et institutionnelle du Congo et de l’Afrique. Je souhaite inscrire ma vie dans une logique de création de valeur collective : former les jeunes, renforcer les capacités, accompagner les projets de développement et aider à construire des institutions plus solides, plus efficaces et plus tournées vers l’avenir. C’est cette conviction qui donne sens à mon parcours et à mes engagements, aujourd’hui comme demain.",
     ],
   },
 ];

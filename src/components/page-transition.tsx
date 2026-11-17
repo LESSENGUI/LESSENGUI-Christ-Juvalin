@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { type HTMLAttributes, useEffect, useState } from "react";
+import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 
 export function PageTransition({
   children,
@@ -9,9 +9,16 @@ export function PageTransition({
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
   const pathname = usePathname();
-  const [isReady, setIsReady] = useState(false);
+  const [isReady, setIsReady] = useState(true);
+  const previousPathname = useRef(pathname);
 
   useEffect(() => {
+    if (previousPathname.current === pathname) {
+      return;
+    }
+
+    previousPathname.current = pathname;
+    setIsReady(false);
     const frame = requestAnimationFrame(() => setIsReady(true));
     return () => cancelAnimationFrame(frame);
   }, [pathname]);

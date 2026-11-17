@@ -30,6 +30,7 @@ const revealSelector = [
   "main .activity-highlight-card",
   "main .ecology-commitment-card",
   "main .impact-highlight-card",
+  "main .story-narrative",
   "main .story-feature-section",
   "main .story-related-links",
   "main .resume-document-card",

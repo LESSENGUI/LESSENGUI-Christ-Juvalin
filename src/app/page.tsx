@@ -338,16 +338,27 @@ export default function Home() {
               </p>
             </div>
             <div className="competency-grid">
-              {skillCategories.map((category, index) => (
-                <article className="competency-card" key={category.title}>
-                  <div className="competency-card-heading">
-                    <span className="competency-card-number">Domaine {String(index + 1).padStart(2, "0")}</span>
-                    <span className="competency-card-count">{category.skills.length} compétences</span>
-                  </div>
-                  <h3>{category.title}</h3>
-                  <ul>{category.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-                </article>
-              ))}
+              {skillCategories.map((category, index) => {
+                const slug = [
+                  "maintenance-industrielle-mecanique",
+                  "gestion-projets-administration",
+                  "leadership-gouvernance",
+                  "numerique-stem-bureautique",
+                  "sciences-communication-langues",
+                ][index];
+
+                return (
+                  <a className="competency-card competency-card-link" href={`/savoir-faire/${slug}`} key={category.title}>
+                    <div className="competency-card-heading">
+                      <span className="competency-card-number">Domaine {String(index + 1).padStart(2, "0")}</span>
+                      <span className="competency-card-count">{category.skills.length} compétences</span>
+                    </div>
+                    <h3>{category.title}</h3>
+                    <ul>{category.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+                    <span className="text-link competency-card-link-label">Découvrir ce domaine <b aria-hidden="true">→</b></span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>

@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { CinematicHero } from "@/components/cinematic-hero";
 import { ExperienceLogo } from "@/components/experience-logo";
-import { MemoirReader } from "@/components/memoir-reader";
 import { createPageMetadata } from "@/lib/site-seo";
 import {
   activityHighlights,
@@ -83,7 +82,11 @@ export default async function StoryDetailPage({
 
       <section className="container detail-content detail-story-content" id="about">
         {slug === "histoire-de-ma-vie" ? (
-          <MemoirReader />
+          <div className={`detail-copy story-narrative story-narrative-${slug}`}>
+            {story.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         ) : (
           <>
             <div className={`detail-copy story-narrative story-narrative-${slug}`}>
