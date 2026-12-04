@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CinematicHero } from "@/components/cinematic-hero";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
+import { ExperienceMagazine } from "@/components/experience-magazine";
 import { ExperienceShowcase } from "@/components/experience-showcase";
 import { ProfileHighlights } from "@/components/profile-highlights";
 import { ProjectsPage as ProjectsPageContent } from "@/components/projects-page";
@@ -308,9 +309,10 @@ function JourneyPage() {
               <span>02</span>
               <div><h3>Expériences professionnelles</h3><p>Mettre les connaissances en pratique et les transmettre.</p></div>
             </div>
-            <div className="experience-list journey-experience-list">
-              {experiences.map((item) => <TimelineCard key={`${item.date}-${item.title}`} {...item} />)}
-            </div>
+            <ExperienceMagazine
+              experiences={experiences}
+              className="journey-experience-magazine"
+            />
           </div>
 
           <div className="journey-history-group">
@@ -318,17 +320,16 @@ function JourneyPage() {
               <span>03</span>
               <div><h3>Engagements & responsabilités</h3><p>Contribuer à des projets, des programmes et des dynamiques collectives.</p></div>
             </div>
-            <div className="experience-list journey-experience-list">
-              {associativeCommitments.map((item) => (
-                <TimelineCard
-                  date={item.date}
-                  title={item.title}
-                  place={item.organization}
-                  details={item.details}
-                  key={`${item.organization}-${item.title}`}
-                />
-              ))}
-            </div>
+            <ExperienceMagazine
+              className="journey-experience-magazine"
+              experiences={associativeCommitments.map((item) => ({
+                date: item.date,
+                title: item.title,
+                place: item.organization,
+                logoText: item.organization.split(/\s+/).slice(0, 3).map((word) => word[0]).join("").toUpperCase(),
+                details: item.details,
+              }))}
+            />
           </div>
         </div>
       </section>

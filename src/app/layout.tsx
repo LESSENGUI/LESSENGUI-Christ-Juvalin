@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { MotionExperience } from "@/components/motion-experience";
 import { MotionSystem } from "@/components/motion-system";
 import { PageTransition } from "@/components/page-transition";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SitePreloader } from "@/components/site-preloader";
 import { getCanonicalUrl, getPersonStructuredData, SITE_NAME, SITE_URL } from "@/lib/site-seo";
 import "./globals.css";
 
@@ -87,7 +89,9 @@ export default function RootLayout({
             __html: JSON.stringify(getPersonStructuredData()).replace(/</g, "\\u003c"),
           }}
         />
+        <SitePreloader />
         <MotionSystem />
+        <MotionExperience />
         <SiteHeader />
         <PageTransition>
           {children}

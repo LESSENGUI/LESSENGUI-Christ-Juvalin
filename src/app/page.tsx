@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { AcademicJourney } from "@/components/academic-journey";
 import { AnimatedSection } from "@/components/animated-section";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
+import { ExperienceMagazine } from "@/components/experience-magazine";
 import { HomeAboutMotion } from "@/components/home-about-motion";
 import { HomeHero } from "@/components/home-hero";
 import { PortfolioFilter } from "@/components/portfolio-filter";
@@ -268,31 +270,7 @@ export default function Home() {
             <SectionHeading eyebrow="Parcours" title="Une formation tournée vers le terrain">
               Un parcours scientifique et technique construit à Brazzaville, de la physique à la maintenance industrielle.
             </SectionHeading>
-            <ScrollTimeline variant="education" label="Timeline du parcours académique">
-              {education.map((item, index) => (
-                <div
-                  className="scroll-timeline-entry"
-                  data-timeline-item
-                  data-side={["left", "right", "right", "left"][index % 4]}
-                  data-timeline-position={index % 8}
-                  key={item.title}
-                  role="listitem"
-                >
-                  <span className="scroll-timeline-node">
-                    <TimelineIcon name={educationIcon(item.title)} />
-                  </span>
-                  <span className="scroll-timeline-connector" aria-hidden="true" />
-                  <article className="scroll-timeline-card education-timeline-card">
-                    <span className="scroll-timeline-date">{item.date}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.place}</p>
-                    <span className="timeline-step-number" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </article>
-                </div>
-              ))}
-            </ScrollTimeline>
+            <AcademicJourney items={education} />
           </div>
         </section>
 
@@ -301,9 +279,7 @@ export default function Home() {
             <SectionHeading eyebrow="Expériences" title="Mettre les compétences en action">
               Expériences techniques, coordination de projets et responsabilités au sein d’organisations de jeunesse.
             </SectionHeading>
-            <div className="experience-list">
-              {experiences.map((item) => <TimelineCard key={item.title} {...item} />)}
-            </div>
+            <ExperienceMagazine experiences={experiences} />
             <div className="training-block home-training-block">
               <div className="subsection-heading">
                 <span className="eyebrow">Autres formations</span>
