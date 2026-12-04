@@ -9,6 +9,8 @@ import {
   projects as portfolioItems,
   publications,
   resumeDocuments,
+  services as serviceLinks,
+  serviceDetails,
   trainingCertificates,
   trainings,
 } from "@/lib/content";
@@ -357,6 +359,47 @@ export function ProjectsPage() {
                 </a>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section services-section service-page-section" id="domaines-services">
+        <div className="container service-page-container">
+          <div className="section-heading">
+            <span className="eyebrow">Domaines d’intervention</span>
+            <h2>Un appui adapté à vos objectifs</h2>
+            <p>Des compétences en industrie, numérique, gestion et formation, mobilisées en fonction des besoins de votre organisation ou de votre projet.</p>
+          </div>
+          <div className="service-grid">
+            {serviceLinks.map((service, index) => {
+              const slug = service.href.split("/").pop();
+              const detail = serviceDetails.find((item) => item.slug === slug);
+              return (
+                <a className="service-card service-page-card" href="#demande-projet" key={service.title}>
+                  <div className="service-page-card-top">
+                    <span className="service-icon" aria-hidden="true">{service.icon}</span>
+                    <span className="service-page-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="service-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{detail?.summary ?? service.description}</p>
+                  {detail ? (
+                    <ul className="service-page-focus">
+                      {detail.focus.slice(0, 2).map((focus) => <li key={focus}>{focus}</li>)}
+                    </ul>
+                  ) : null}
+                  <span className="text-link">Explorer les axes de travail <b aria-hidden="true">→</b></span>
+                </a>
+              );
+            })}
+          </div>
+          <div className="service-page-contact">
+            <div>
+              <span className="eyebrow">Un besoin spécifique ?</span>
+              <h3>Parlons de votre projet</h3>
+              <p>Présentez votre contexte, vos objectifs et les compétences dont vous avez besoin.</p>
+            </div>
+            <a className="button button-primary" href="#demande-projet">Échanger sur votre besoin <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

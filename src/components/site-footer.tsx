@@ -67,9 +67,10 @@ export function SiteFooter() {
           <h2>Navigation</h2>
           <Link href="/a-propos">À propos</Link>
           <Link href="/parcours">Parcours</Link>
+          <Link href="/experiences">Expériences</Link>
           <Link href="/projets">Projets</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/actualites">Actualités</Link>
+          <Link href="/stories/histoire-de-ma-vie">Récits</Link>
         </div>
 
         <div className="footer-social">

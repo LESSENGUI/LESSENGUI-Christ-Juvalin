@@ -9,9 +9,8 @@ const mainRoutes = [
   "/parcours",
   "/experiences",
   "/projets",
+  "/actualites",
   "/formations",
-  "/services",
-  "/engagements",
   "/contact",
   "/qui-est-christ-juvalin-lessengui",
   "/maintenance-industrielle-brazzaville",
@@ -35,7 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...mainRoutes,
     ...projectDetails.map((project) => `/portfolio/${project.slug}`),
     ...projectCaseStudies.map((project) => `/projets/${project.slug}`),
-    ...serviceDetails.map((service) => `/services/${service.slug}`),
     ...storyDetails.map((story) => `/stories/${story.slug}`),
     ...trainings.map((training) => `/formations/${training.slug}`),
   ];

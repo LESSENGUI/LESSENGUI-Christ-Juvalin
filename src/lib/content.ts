@@ -4,9 +4,7 @@ export const navigation = [
   { label: "Parcours", href: "/parcours" },
   { label: "Expériences", href: "/experiences" },
   { label: "Projets", href: "/projets" },
-  { label: "Services", href: "/services" },
-  { label: "Engagements", href: "/engagements" },
-  { label: "Contact", href: "/contact" },
+  { label: "Actualités", href: "/actualites" },
 ];
 
 export const stories = [
@@ -1360,42 +1358,42 @@ export const services = [
     title: "Innovation technologique",
     description:
       "Conseil et accompagnement autour de la business intelligence, de la cybersécurité et des technologies émergentes.",
-    href: "/services/innovation-technologique",
+    href: "/projets#domaines-services",
     icon: "✳",
   },
   {
     title: "Gestion et suivi-évaluation de projets",
     description:
       "Structuration, analyse, suivi et évaluation de projets de développement.",
-    href: "/services/gestion-projets",
+    href: "/projets#domaines-services",
     icon: "↗",
   },
   {
     title: "Développement web et digital",
     description:
       "Création de solutions web et appui à la transformation numérique.",
-    href: "/services/developpement-web-digital",
+    href: "/projets#domaines-services",
     icon: "⌘",
   },
   {
     title: "Formation STEM et robotique",
     description:
       "Initiation des jeunes aux technologies, aux compétences numériques et à la robotique VEX IQ.",
-    href: "/services/formation-stem-robotique",
+    href: "/projets#domaines-services",
     icon: "◎",
   },
   {
     title: "Maintenance industrielle",
     description:
       "Maintenance mécanique, entretien préventif et optimisation des équipements industriels.",
-    href: "/services/maintenance-industrielle",
+    href: "/projets#domaines-services",
     icon: "⚙",
   },
   {
     title: "Leadership et gouvernance",
     description:
       "Accompagnement d’initiatives de leadership, d’engagement civique et de mobilisation communautaire.",
-    href: "/services/leadership-gouvernance",
+    href: "/projets#domaines-services",
     icon: "◇",
   },
 ];

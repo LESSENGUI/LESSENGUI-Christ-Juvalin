@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AcademicJourney } from "@/components/academic-journey";
+import { ActualitesPage } from "@/components/actualites-page";
 import { AnimatedSection } from "@/components/animated-section";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
@@ -417,6 +418,20 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="section actualites-home-section" id="actualites">
+          <div className="container">
+            <SectionHeading eyebrow="Actualités" title="Dernières informations et productions">
+              Retrouvez les événements, publications et réflexions disponibles dans le portfolio.
+            </SectionHeading>
+            <ActualitesPage limit={3} />
+            <div className="actualites-home-more">
+              <a className="button button-outline" href="/actualites">
+                Voir toutes les actualités <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </section>

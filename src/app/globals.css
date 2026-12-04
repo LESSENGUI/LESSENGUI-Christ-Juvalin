@@ -10039,6 +10039,47 @@ html.lenis body {
   }
 }
 
+/* Actualités: existing portfolio visual system */
+.actualites-toolbar { display: grid; gap: 18px; margin-bottom: 28px; }
+.actualites-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.actualites-filters button,
+.actualites-reset {
+  min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--ink); background: var(--paper); cursor: pointer;
+  font-family: var(--font-general-sans); font-size: 13px; font-weight: 600;
+}
+.actualites-filters button.is-active,
+.actualites-filters button:hover,
+.actualites-reset:hover { border-color: rgba(7,140,84,.35); background: var(--green-light); color: var(--green-dark); }
+.actualites-controls { display: grid; grid-template-columns: minmax(180px,1fr) 180px auto; gap: 12px; align-items: end; }
+.actualites-controls label { display: grid; gap: 6px; color: var(--muted); font-family: var(--font-inter); font-size: 12px; }
+.actualites-controls input,
+.actualites-controls select { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); padding: 0 12px; }
+.actualites-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.actualites-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); box-shadow: 0 18px 42px rgba(10,51,34,.06); transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.actualites-card:hover { transform: translateY(-5px); border-color: rgba(7,140,84,.28); box-shadow: 0 20px 46px rgba(10,51,34,.12); }
+.actualites-card-cover { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--green-light); }
+.actualites-card-cover img { object-fit: cover; }
+.actualites-card-mark { display: grid; aspect-ratio: 16/10; place-items: center; color: var(--green-dark); background: linear-gradient(135deg,var(--green-light),var(--soft)); font-family: var(--font-sora); font-size: 32px; font-weight: 600; }
+.actualites-card-copy { display: flex; flex: 1; flex-direction: column; padding: 18px; }
+.actualites-card-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--green); font-family: var(--font-inter); font-size: 11px; font-weight: 600; }
+.actualites-card-meta time { color: var(--muted); }
+.actualites-card-copy h3 { margin: 10px 0 8px; font-size: clamp(20px,2vw,26px); line-height: 1.15; }
+.actualites-card-copy p { margin: 0; color: #526a70; font-size: 13px; }
+.actualites-card-link { margin-top: auto; padding-top: 16px; color: var(--green-dark); font-family: var(--font-general-sans); font-size: 13px; font-weight: 600; }
+.actualites-empty { padding: 42px 20px; border: 1px solid var(--line); text-align: center; }
+.actualites-empty h3 { margin: 0 0 8px; }
+.actualites-empty p { margin: 0; }
+.actualites-results { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+.actualites-home-more { display: flex; justify-content: flex-end; margin-top: 24px; }
+@media (max-width:900px) { .actualites-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) {
+  .actualites-controls { grid-template-columns: 1fr; }
+  .actualites-grid { grid-template-columns: 1fr; }
+  .actualites-reset { width: 100%; }
+  .actualites-home-more { justify-content: flex-start; }
+}
+
 /* Numbered Academic Journey: scoped to the homepage Parcours section */
 .home-journey-section .academic-journey {
   position: relative;
@@ -10371,14 +10412,24 @@ html.lenis body {
   .experience-magazine__controls small { display: none; }
 }
 
-/* Central typography system: four requested font families */
-h1 {
-  font-family: var(--font-instrument-serif) !important;
-  font-size: clamp(60px, 5vw, 60px) !important;
-  font-weight: 400 !important;
-  line-height: 1.1 !important;
-  letter-spacing: 0;
+/* Hero typography: preserve existing hero dimensions while using General Sans */
+.cinematic-copy h1,
+.cinematic-copy h1 span,
+.home-hero__intro-card h1,
+.home-hero__intro-card h1 span,
+.detail-hero h1,
+.detail-hero h1 span,
+.hero h1,
+.hero h1 span,
+.training-detail-title h1,
+.training-catalog-intro h1,
+.projects-detail-title h1,
+.not-found-box h1 {
+  font-family: var(--font-general-sans) !important;
+  letter-spacing: -0.045em;
 }
+
+/* Central typography system: four requested font families */
 
 h2 {
   font-family: var(--font-general-sans) !important;

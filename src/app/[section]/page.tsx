@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CinematicHero } from "@/components/cinematic-hero";
 import { ContactForm } from "@/components/contact-form";
 import { ExperienceLogo } from "@/components/experience-logo";
 import { ExperienceMagazine } from "@/components/experience-magazine";
+import { ActualitesPage } from "@/components/actualites-page";
 import { ExperienceShowcase } from "@/components/experience-showcase";
 import { ProfileHighlights } from "@/components/profile-highlights";
 import { ProjectsPage as ProjectsPageContent } from "@/components/projects-page";
@@ -33,6 +34,8 @@ const sectionMetadata: Record<MenuPageSlug, string> = {
     "Services en maintenance industrielle, innovation technologique, gestion de projets, développement digital et formation STEM.",
   engagements:
     "Engagements associatifs et leadership de Christ Juvalin LESSENGUI en faveur de la jeunesse et du développement au Congo.",
+  actualites:
+    "Actualités et productions intellectuelles de Christ Juvalin LESSENGUI : articles, publications, ouvrages, événements et réflexions.",
   contact:
     "Contacter Christ Juvalin LESSENGUI à Brazzaville pour une collaboration, un projet technique ou une initiative éducative.",
 };
@@ -132,6 +135,22 @@ const menuPages = {
       { value: "Jeunesse", label: "Leadership et inclusion" },
       { value: "Éducation", label: "Transmission et STEM" },
       { value: "Congo", label: "Action ancrée localement" },
+    ],
+  },
+  actualites: {
+    eyebrow: "Actualités · Informations & productions",
+    title: "Suivre les actualités",
+    highlight: "et les productions.",
+    description:
+      "Retrouvez les actualités, événements, articles, revues, ouvrages, publications et pensées liées à mon parcours.",
+    backgroundImage: "/assets/img/industrial-hero.jpg",
+    portraitImage: "/img/christ1.jpg",
+    portraitAlt: "Christ Juvalin LESSENGUI",
+    facts: [
+      { value: "Actualités", label: "Événements et initiatives" },
+      { value: "Articles", label: "Publications et contenus" },
+      { value: "Ouvrages", label: "Travaux publiés" },
+      { value: "Réflexions", label: "Pensées et récits" },
     ],
   },
   contact: {
@@ -333,6 +352,8 @@ function JourneyPage() {
           </div>
         </div>
       </section>
+
+      <EngagementsPage />
 
       <section className="section experiences-section journey-training-section">
         <div className="container journey-history">
@@ -537,6 +558,17 @@ function MenuPageContent({ slug }: { slug: MenuPageSlug }) {
       return <ExperienceShowcase />;
     case "projets":
       return <ProjectsPage />;
+    case "actualites":
+      return (
+        <section className="section actualites-page" id="about">
+          <div className="container">
+            <SectionHeading eyebrow="Actualités" title="Informations, publications et productions">
+              Retrouvez les contenus disponibles du portfolio selon leur catégorie, leur date et des mots-clés.
+            </SectionHeading>
+            <ActualitesPage />
+          </div>
+        </section>
+      );
     case "services":
       return <ServicesPage />;
     case "engagements":
@@ -581,6 +613,8 @@ export default async function MenuSectionPage({
   }
 
   const slug = section as MenuPageSlug;
+  if (slug === "services") redirect("/projets");
+  if (slug === "engagements") redirect("/parcours");
   const page = menuPages[slug];
 
   return (

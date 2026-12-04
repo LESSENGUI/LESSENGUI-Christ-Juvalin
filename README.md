@@ -1,9 +1,111 @@
 # Portfolio — Christ Juvalin LESSENGUI
 
-Portfolio construit avec Next.js App Router, React et TypeScript. L’accueil et chaque page
-de récit, de projet et de service possèdent un hero cinématique avec une photographie
-adaptée, un décor industriel, une accroche et des liens d’action. Le fond industriel est
-conservé localement dans `public/assets/img/industrial-hero.jpg`.
+Portfolio professionnel construit avec Next.js App Router, React 19 et TypeScript.
+Il présente le parcours, les compétences, les expériences, les projets, les engagements,
+les publications, les récits et les informations de contact de Christ Juvalin LESSENGUI.
+
+L’application privilégie des composants locaux réutilisables, des données centralisées,
+des routes statiques ou générées dynamiquement, et des animations GSAP exécutées avec
+un nettoyage explicite au démontage des composants.
+
+## Architecture du projet
+
+```text
+src/
+├── app/                 # Routes App Router, layouts, métadonnées, API et sitemap
+├── components/          # Composants UI, navigation, héros, motion et formulaires
+└── lib/                 # Contenus, données métier, SEO, liens sociaux et cas projets
+
+public/
+├── assets/              # Styles, images, scripts et ressources publiques historiques
+├── documents_pdf/       # CV, attestations et documents téléchargeables
+├── img/                 # Portraits, logos, ouvrages, projets et certifications
+└── fonts/               # Polices locales utilisées par l'identité typographique
+```
+
+### Alias et configuration
+
+- `@/*` pointe vers `src/*`, comme défini dans `tsconfig.json`.
+- `src/app/layout.tsx` porte les éléments globaux : préloader, motion, header, transition de route et footer.
+- `src/app/template.tsx` utilise les View Transitions de React pour les changements de route.
+- `src/app/globals.css` contient les variables de couleurs, le système typographique et les styles globaux.
+- `next.config.ts` configure les redirections historiques, les images et les options Next.js.
+- `public/` est servi directement à partir des URLs commençant par `/`.
+
+## Routes principales
+
+| Route | Responsable | Contenu |
+|---|---|---|
+| `/` | `src/app/page.tsx` | Accueil, parcours académique, expériences, compétences, projets, actualités et contact |
+| `/a-propos` | `src/app/[section]/page.tsx` | Profil et présentation personnelle |
+| `/parcours` | `src/app/[section]/page.tsx` | Formation, expériences professionnelles et engagements |
+| `/experiences` | `src/app/[section]/page.tsx` | Parcours professionnel interactif |
+| `/projets` | `src/components/projects-page.tsx` | Réalisations, domaines de service, publications, certifications et contact |
+| `/actualites` | `src/components/actualites-page.tsx` | Actualités filtrables, recherche, chronologie et réinitialisation |
+| `/formations` | `src/app/formations/page.tsx` | Catalogue des formations |
+| `/formations/[slug]` | `src/app/formations/[slug]/page.tsx` | Fiche détaillée d'une formation |
+| `/stories/[slug]` | `src/app/stories/[slug]/page.tsx` | Six récits personnels, professionnels et citoyens |
+| `/projets/[slug]` | `src/app/projets/[slug]/page.tsx` | Fiches détaillées des cas projets |
+| `/experiences/[slug]` | `src/app/expces/[slug]/page.tsx` | Fiches détaillées des expériences |
+| `/posts/fr` et `/posts/en` | `src/app/posts/*/page.tsx` | Plans éditoriaux SEO français et anglais |
+| `/api/contact` | `src/app/api/contact/route.ts` | Réception et envoi du formulaire de contact |
+
+Les routes `/services` et `/engagements` ont été remplacées par leur intégration dans
+les pages `/projets` et `/parcours`. Les anciennes URLs sont redirigées depuis
+`next.config.ts` ou les anciennes routes Next.js afin d'éviter les liens cassés.
+
+## Organisation des données
+
+- `src/lib/content.ts` centralise le menu, les parcours, les expériences, les engagements,
+  les formations, les services, les publications, les récits et les compétences.
+- `src/lib/project-cases.ts` contient les études de cas détaillées affichées dans Projets.
+- `src/lib/social-links.ts` centralise les réseaux sociaux.
+- `src/lib/site-seo.ts` produit les métadonnées, les URLs canoniques et les données structurées.
+- `src/lib/histoire-de-ma-vie.json` fournit le contenu long du récit autobiographique.
+- Les fichiers de données doivent rester les sources principales de contenu. Les composants
+  affichent ces données sans dupliquer les textes de manière indépendante.
+
+## Composants principaux
+
+- `cinematic-hero.tsx` : en-tête cinématique partagé des pages internes.
+- `home-hero.tsx` : héros de l'accueil, rôles rotatifs, portrait et statistiques défilantes.
+- `academic-journey.tsx` : parcours académique numéroté inspiré d'un cahier.
+- `experience-magazine.tsx` : chronologie interactive des expériences et engagements.
+- `projects-page.tsx` : réalisations, domaines de contribution, publications et certificats.
+- `actualites-page.tsx` : filtres, recherche, chronologie, résultats et état vide.
+- `experience-showcase.tsx` : présentation détaillée des expériences professionnelles.
+- `site-header.tsx` et `site-footer.tsx` : navigation globale et pied de page.
+- `contact-form.tsx` : formulaire accessible relié à `/api/contact`.
+- `motion-system.tsx`, `motion-experience.tsx` et `scroll-timeline.tsx` : révélations,
+  parallax, Lenis, GSAP, ScrollTrigger et animations au défilement.
+
+## Design, typographie et motion
+
+Le site utilise une identité verte, claire et institutionnelle. Les modifications visuelles
+doivent rester dans cette palette et ne pas introduire de nouvelle direction graphique.
+
+Quatre familles typographiques sont centralisées dans `src/app/globals.css` :
+
+- `Instrument Serif` : H1 et citations.
+- `General Sans` : H2, H4 et boutons.
+- `Sora` : H3, chiffres et statistiques.
+- `Inter` : paragraphes, navigation, légendes et métadonnées.
+
+Les polices locales General Sans sont stockées dans `public/fonts/`. Instrument Serif,
+Inter et Sora sont chargées depuis leurs sources web déclarées dans la feuille globale,
+avec des polices de remplacement adaptées.
+
+Les animations sont limitées aux composants existants : GSAP conserve les ScrollTriggers,
+Lenis synchronise le scroll, les médias réduisent ou désactivent les effets selon
+`prefers-reduced-motion`, et les observateurs/écouteurs sont nettoyés au démontage.
+
+## Assets
+
+- Les images du portfolio proviennent principalement de `public/img/`.
+- Les fichiers PDF sont servis depuis `public/documents_pdf/`.
+- Les logos des organisations se trouvent dans `public/img/logo entreprise/`.
+- Les ressources statiques historiques sont disponibles dans `assets/` et `public/assets/`.
+- Ne pas ajouter une image ou un logo externe lorsque une ressource locale existe déjà.
 
 ## Démarrage
 
@@ -28,7 +130,8 @@ npm start
 Le portfolio principal est organisé en sections dans `src/app/page.tsx`. Les contenus
 réutilisables sont centralisés dans `src/lib/content.ts`, et les composants de navigation
 et de contact dans `src/components/`. Le composant `src/components/cinematic-hero.tsx`
-assure une identité cohérente sur les routes dynamiques de projets, de services et de récits.
+assure une identité cohérente sur les routes dynamiques de projets, d'expériences et de récits.
+Les sections de Services sont désormais intégrées à Projets et les Engagements à Parcours.
 Les anciens fichiers HTML des pages converties ont été supprimés ; leurs anciennes URL
 redirigent vers les routes Next.js correspondantes. Les pages historiques non converties
 restent conservées.
