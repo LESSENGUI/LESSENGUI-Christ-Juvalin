@@ -1,4 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap");
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
 
 :root {
   --ink: #102129;
@@ -10,8 +34,12 @@
   --paper: #fff;
   --soft: #f5faf7;
   --shadow: 0 24px 70px rgba(9, 52, 36, 0.1);
-  --font-body: "DM Sans", Arial, sans-serif;
-  --font-heading: "Manrope", "DM Sans", Arial, sans-serif;
+  --font-instrument-serif: "Instrument Serif", Georgia, serif;
+  --font-general-sans: "General Sans", "Trebuchet MS", sans-serif;
+  --font-sora: "Sora", "Trebuchet MS", sans-serif;
+  --font-inter: "Inter", Arial, sans-serif;
+  --font-body: var(--font-inter);
+  --font-heading: var(--font-general-sans);
 }
 
 * {
@@ -4866,9 +4894,9 @@ section.section {
 .home-hero__profile-copy h2 {
   margin: 0;
   color: #17241d;
-  font-family: var(--font-heading);
+  font-family: var(--font-general-sans);
   font-size: clamp(14px, 1.15vw, 17px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.25;
 }
@@ -4961,7 +4989,10 @@ section.section {
   display: block;
   margin-top: 5px;
   color: var(--green);
-  font-weight: 800;
+  font-family: var(--font-general-sans) !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  letter-spacing: -0.045em;
 }
 
 .home-hero__role-line {
@@ -5060,24 +5091,42 @@ section.section {
 }
 
 .home-hero__facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+  overflow: hidden;
   padding: 13px 0;
   border-top: 1px solid rgba(32, 75, 52, 0.11);
 }
 
+.home-hero__facts-track {
+  display: flex;
+  width: max-content;
+  animation: home-facts-marquee 28s linear infinite;
+}
+
+.home-hero__facts:hover .home-hero__facts-track,
+.home-hero__facts:focus-within .home-hero__facts-track {
+  animation-play-state: paused;
+}
+
 .home-hero__fact {
   display: grid;
+  width: 205px;
+  flex: 0 0 205px;
   gap: 2px;
+  align-content: center;
   padding: 0 16px;
+  border-left: 1px solid rgba(32, 75, 52, 0.12);
+  transition: color 180ms ease, background 180ms ease;
 }
 
 .home-hero__fact:first-child {
+  border-left: 0;
   padding-left: 0;
 }
 
-.home-hero__fact + .home-hero__fact {
-  border-left: 1px solid rgba(32, 75, 52, 0.12);
+.home-hero__fact:hover,
+.home-hero__fact:focus-visible {
+  color: var(--green-dark);
 }
 
 .home-hero__fact strong {
@@ -5126,6 +5175,11 @@ section.section {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes home-facts-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @keyframes home-role-enter {
@@ -5350,30 +5404,21 @@ section.section {
   }
 
   .home-hero__facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
     padding: 8px 0;
   }
 
   .home-hero__fact {
+    width: 172px;
     min-height: 50px;
+    flex-basis: 172px;
     align-content: center;
     padding: 8px 10px;
   }
 
   .home-hero__fact:first-child {
-    padding-left: 10px;
-  }
-
-  .home-hero__fact + .home-hero__fact {
     border-left: 0;
-  }
-
-  .home-hero__fact:nth-child(even) {
-    border-left: 1px solid rgba(32, 75, 52, 0.12);
-  }
-
-  .home-hero__fact:nth-child(n + 3) {
-    border-top: 1px solid rgba(32, 75, 52, 0.12);
+    padding-left: 10px;
   }
 
   .home-hero__fact strong {
@@ -5403,6 +5448,7 @@ section.section {
   .home-hero__profile-scene,
   .home-hero__intro-card,
   .home-hero__role,
+  .home-hero__facts-track,
   .home-hero__scroll span {
     animation: none;
   }
@@ -10323,6 +10369,141 @@ html.lenis body {
   .experience-magazine__responsibilities li { min-height: 0; }
   .experience-magazine__controls { grid-template-columns: 76px 1fr 76px; padding-inline: 8px; }
   .experience-magazine__controls small { display: none; }
+}
+
+/* Central typography system: four requested font families */
+h1 {
+  font-family: var(--font-instrument-serif) !important;
+  font-size: clamp(60px, 5vw, 60px) !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-family: var(--font-general-sans) !important;
+  font-size: clamp(40px, 3.4vw, 40px) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-family: var(--font-sora) !important;
+  font-size: clamp(26px, 2.1vw, 26px) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0;
+}
+
+h4 {
+  font-family: var(--font-general-sans) !important;
+  font-size: clamp(20px, 1.6vw, 20px) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0;
+}
+
+p {
+  font-family: var(--font-inter) !important;
+  font-size: clamp(17px, 1.25vw, 17px) !important;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+nav,
+nav a,
+.main-nav,
+.main-nav a,
+.site-header,
+.site-header a {
+  font-family: var(--font-inter) !important;
+  font-weight: 500;
+}
+
+nav,
+nav a,
+.main-nav,
+.main-nav a {
+  font-size: clamp(15px, 1.1vw, 15px) !important;
+}
+
+button,
+.button,
+.portfolio-filter,
+.project-filter,
+[role="button"] {
+  font-family: var(--font-general-sans) !important;
+  font-size: clamp(15px, 1.1vw, 15px) !important;
+  font-weight: 600 !important;
+}
+
+blockquote,
+blockquote p,
+q,
+cite,
+.memoir-opening-quote,
+.memoir-opening-quote p,
+.memoir-opening-quote cite {
+  font-family: var(--font-instrument-serif) !important;
+  font-weight: 400;
+}
+
+small,
+legend,
+caption,
+figcaption,
+label,
+.eyebrow,
+.experience-magazine__date-badge,
+.academic-journey__date,
+[class*="meta"],
+[class*="caption"],
+[class*="eyebrow"] {
+  font-family: var(--font-inter) !important;
+  font-weight: 400;
+  font-size: clamp(12px, 0.95vw, 13px) !important;
+}
+
+[class*="counter"] strong,
+[class*="count"] strong,
+[class*="fact"] strong,
+[class*="metric"] strong,
+[class*="number"] strong,
+.timeline-step-number,
+.academic-journey__number,
+.experience-magazine__counter strong {
+  font-family: var(--font-sora) !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 900px) {
+  h1 { font-size: clamp(38px, 7vw, 48px) !important; }
+  h2 { font-size: clamp(32px, 4.8vw, 38px) !important; }
+  h3 { font-size: clamp(24px, 3.6vw, 26px) !important; }
+  h4 { font-size: clamp(18px, 2.8vw, 20px) !important; }
+}
+
+@media (max-width: 700px) {
+  h1 { font-size: clamp(38px, 11vw, 42px) !important; }
+  h2 { font-size: clamp(28px, 8vw, 32px) !important; }
+  h3 { font-size: clamp(22px, 6vw, 24px) !important; }
+  h4 { font-size: clamp(18px, 5vw, 20px) !important; }
+  p { font-size: 16px !important; }
+  nav,
+  nav a,
+  .main-nav,
+  .main-nav a { font-size: clamp(14px, 4vw, 16px) !important; }
+  button,
+  .button { font-size: clamp(14px, 4vw, 16px) !important; }
+  small,
+  legend,
+  caption,
+  figcaption,
+  label,
+  .eyebrow,
+  [class*="caption"],
+  [class*="eyebrow"] { font-size: clamp(12px, 3.2vw, 13px) !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

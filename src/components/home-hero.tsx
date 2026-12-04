@@ -196,12 +196,54 @@ export function HomeHero({
 
         <div className="home-hero__bottom">
           <div className="home-hero__facts" aria-label="Repères de mon parcours">
-            {facts.map((fact) => (
-              <div className="home-hero__fact" key={fact.label}>
-                <strong>{fact.value}</strong>
-                <span>{fact.label}</span>
-              </div>
-            ))}
+            <div className="home-hero__facts-track">
+              {[...facts, ...[
+                { value: "Domaine", label: "Expertises", href: "#skills" },
+                { value: "Experiences", label: "Expériences professionnelles", href: "#experiences" },
+                { value: "Autres formations", label: "Apprentissage continu", href: "#resume" },
+                { value: "Educations", label: "Parcours académique", href: "#resume" },
+              ]].map((fact, index) => {
+                const href = "href" in fact
+                  ? fact.href
+                  : index === 0
+                    ? "#resume"
+                    : index === 1
+                      ? "#skills"
+                      : index === 2
+                        ? "#engagements"
+                        : "#contact";
+
+                return (
+                  <Link className="home-hero__fact" href={href} key={`${fact.value}-${fact.label}`}>
+                    <strong>{fact.value}</strong>
+                    <span>{fact.label}</span>
+                  </Link>
+                );
+              })}
+              {[...facts, ...[
+                { value: "Domaine", label: "Expertises", href: "#skills" },
+                { value: "Experiences", label: "Expériences professionnelles", href: "#experiences" },
+                { value: "Autres formations", label: "Apprentissage continu", href: "#resume" },
+                { value: "Educations", label: "Parcours académique", href: "#resume" },
+              ]].map((fact, index) => {
+                const href = "href" in fact
+                  ? fact.href
+                  : index === 0
+                    ? "#resume"
+                    : index === 1
+                      ? "#skills"
+                      : index === 2
+                        ? "#engagements"
+                        : "#contact";
+
+                return (
+                  <Link className="home-hero__fact" href={href} key={`repeat-${fact.value}-${fact.label}`} aria-hidden="true" tabIndex={-1}>
+                    <strong>{fact.value}</strong>
+                    <span>{fact.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
           <a className="home-hero__scroll" href="#about">
             <span aria-hidden="true">↓</span>
